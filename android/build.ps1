@@ -3,7 +3,7 @@ $env:JAVA_HOME=if ($env:JAVA_HOME) {$env:JAVA_HOME} else {"C:\Program Files\Andr
 $sdk=if ($env:ANDROID_HOME) {$env:ANDROID_HOME} else {"$env:LOCALAPPDATA\Android\Sdk"}
 $tools="$sdk\build-tools\36.0.0"
 $jar="$sdk\platforms\android-34\android.jar"
-$dest=Join-Path $PSScriptRoot '../downloads/TuanGoogle-2.1.apk'
+$dest=Join-Path $PSScriptRoot '../downloads/TuanGoogle-2.2.apk'
 $build=Join-Path $PSScriptRoot ('build/'+[guid]::NewGuid())
 $null=New-Item -ItemType Directory -Force "$build/src","$build/bin","$build/dex",(Split-Path $dest)
 function Invoke-BuildTool($exe) {

@@ -465,7 +465,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('.attachWrap'))toggle
 document.querySelectorAll('[data-in]').forEach(b=>b.onclick=()=>{
  toggleAttach(false);
  if(b.dataset.in!=='lib'&&navigator.userAgent.includes('TuanGlass/2.0')){
-   settings();$('jumpUpdate').click();$('release').textContent='Cập nhật lên 2.1 để mở máy ảnh, quay video và chọn tài liệu.';return;
+   settings();$('jumpUpdate').click();$('release').textContent='Cập nhật lên 2.2 để mở máy ảnh, quay video và chọn tài liệu.';return;
  }
  $(b.dataset.in).click();
 });

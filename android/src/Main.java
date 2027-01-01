@@ -36,12 +36,11 @@ public class Main extends Activity {
         prefs.setAllowContentAccess(false);
         prefs.setGeolocationEnabled(false);
         prefs.setCacheMode(WebSettings.LOAD_NO_CACHE);
-        prefs.setUserAgentString(prefs.getUserAgentString()+" TuanGlass/2.1");
+        prefs.setUserAgentString(prefs.getUserAgentString()+" TuanGlass/2.2");
         page.setWebChromeClient(new WebChromeClient(){
             @Override public boolean onShowFileChooser(WebView w,ValueCallback<Uri[]> c,FileChooserParams p){
                 if(!trusted() || picker!=null)return false;
                 picker=c;
-                Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*");
                 String accept=String.join(",",p.getAcceptTypes()).toLowerCase(Locale.ROOT);
                 if(p.isCaptureEnabled()&&(accept.contains("image")||accept.contains("video"))){
                     boolean video=accept.contains("video");
@@ -57,17 +56,19 @@ public class Main extends Activity {
                     }
                     return true;
                 }
-                if(accept.contains("pdf")||accept.contains("text/")){
-                    i.putExtra(Intent.EXTRA_MIME_TYPES,new String[]{"application/pdf","text/plain","text/csv","text/markdown","application/json","application/vnd.ms-excel"});
-                }else if(accept.contains("video")&&!accept.contains("image")){
-                    i.setType("video/*");
-                }else if(accept.contains("image")&&!accept.contains("video")){
-                    i.setType("image/*");
+                boolean multiple=p.getMode()==FileChooserParams.MODE_OPEN_MULTIPLE;
+                if(accept.contains("pdf")||accept.contains("text/")||accept.contains(".txt")){
+                    Intent documents=new Intent(Intent.ACTION_OPEN_DOCUMENT)
+                        .addCategory(Intent.CATEGORY_OPENABLE).setType("*/*")
+                        .putExtra(Intent.EXTRA_MIME_TYPES,new String[]{"application/pdf","text/plain","text/csv","text/markdown","application/json","application/vnd.ms-excel","video/*"})
+                        .putExtra(Intent.EXTRA_ALLOW_MULTIPLE,multiple);
+                    try{startActivityForResult(documents,10);}
+                    catch(ActivityNotFoundException|SecurityException e){
+                        picker=null;c.onReceiveValue(null);message("Không mở được trình chọn tệp.");
+                    }
                 }else{
-                    i.putExtra(Intent.EXTRA_MIME_TYPES,new String[]{"image/*","video/*"});
+                    openGallery(multiple);
                 }
-                i.putExtra(Intent.EXTRA_ALLOW_MULTIPLE,p.getMode()==FileChooserParams.MODE_OPEN_MULTIPLE);
-                try{startActivityForResult(i,10);}catch(ActivityNotFoundException e){picker=null;c.onReceiveValue(null);}
                 return true;
             }
         });
@@ -96,6 +97,27 @@ public class Main extends Activity {
         });
         pending=getIntent().getAction();
         page.loadUrl(HOME);
+    }
+    // Use the system photo grid (including compatible backports), never DocumentsUI.
+    private void openGallery(boolean multiple){
+        Intent photos=new Intent(MediaStore.ACTION_PICK_IMAGES).setType("image/*");
+        if(multiple)photos.putExtra(MediaStore.EXTRA_PICK_IMAGES_MAX,5);
+        try{
+            startActivityForResult(photos,10);
+            return;
+        }catch(ActivityNotFoundException|SecurityException|IllegalArgumentException unavailable){
+            // Older Android versions can delegate image selection to a gallery application.
+        }
+        Intent gallery=new Intent(Intent.ACTION_PICK)
+            .setDataAndType(MediaStore.Images.Media.EXTERNAL_CONTENT_URI,"image/*")
+            .putExtra(Intent.EXTRA_ALLOW_MULTIPLE,multiple);
+        try{startActivityForResult(gallery,10);}
+        catch(ActivityNotFoundException|SecurityException e){
+            ValueCallback<Uri[]> cb=picker;
+            picker=null;
+            cb.onReceiveValue(null);
+            message("Không tìm thấy ứng dụng Bộ sưu tập ảnh trên máy.");
+        }
     }
     private void connectSpeech(){
         if(speechPort!=null)speechPort.close();

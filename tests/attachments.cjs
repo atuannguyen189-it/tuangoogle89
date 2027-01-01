@@ -2,7 +2,7 @@ const {chromium}=require('playwright'), assert=require('node:assert/strict');
 (async()=>{
 const b=await chromium.launch({channel:'chrome'});
 try{
- const p=await b.newPage({userAgent:'Mozilla/5.0 (Linux; Android 14) Chrome/130 Mobile TuanGlass/2.1',hasTouch:true,isMobile:true,viewport:{width:390,height:844}});
+ const p=await b.newPage({userAgent:'Mozilla/5.0 (Linux; Android 14) Chrome/130 Mobile TuanGlass/2.2',hasTouch:true,isMobile:true,viewport:{width:390,height:844}});
  p.setDefaultTimeout(4000);
  const errs=[];p.on('pageerror',e=>errs.push(e.message));let body;
  if(!process.argv[2])await p.route('https://local.test/**',r=>r.fulfill({path:'docs/'+(new URL(r.request().url()).pathname.slice(1)||'index.html')}));
@@ -13,6 +13,9 @@ try{
  assert.deepEqual(await p.locator('#attachList button').allTextContents(),['Máy ảnh','Hình ảnh','Quay video','Tệp đính kèm']);
  assert.equal(await p.getAttribute('#video','capture'),'environment');
  assert.equal(await p.getAttribute('#photo','capture'),'environment');
+ assert.equal(await p.getAttribute('#lib','accept'),'image/*');
+ assert.equal(await p.getAttribute('#lib','capture'),null);
+ assert.match(await p.getAttribute('#files','accept'),/application\/pdf/);
  if(!process.argv[2])await p.screenshot({path:'../attachments.png'});
  await p.evaluate(()=>tuanBack());assert(await p.isHidden('#attachList'));
  async function choose(which,file){
