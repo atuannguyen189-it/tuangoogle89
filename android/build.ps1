@@ -3,7 +3,7 @@ $env:JAVA_HOME=if ($env:JAVA_HOME) {$env:JAVA_HOME} else {"C:\Program Files\Andr
 $sdk=if ($env:ANDROID_HOME) {$env:ANDROID_HOME} else {"$env:LOCALAPPDATA\Android\Sdk"}
 $tools="$sdk\build-tools\36.0.0"
 $jar="$sdk\platforms\android-34\android.jar"
-$dest=Join-Path $PSScriptRoot '../downloads/TuanGoogle-2.2.apk'
+$dest=Join-Path $PSScriptRoot '../downloads/TuanGoogle-2.3.apk'
 $build=Join-Path $PSScriptRoot ('build/'+[guid]::NewGuid())
 $null=New-Item -ItemType Directory -Force "$build/src","$build/bin","$build/dex",(Split-Path $dest)
 function Invoke-BuildTool($exe) {
@@ -18,6 +18,9 @@ try {
     Invoke-BuildTool "$env:JAVA_HOME\bin\jar.exe" cf "$build/classes.jar" -C "$build/bin" .
     Invoke-BuildTool "$tools\d8.bat" --min-api 29 --lib $jar --output "$build/dex" "$build/classes.jar"
     Invoke-BuildTool "$env:JAVA_HOME\bin\jar.exe" uf "$build/app.apk" -C "$build/dex" classes.dex
+    $null=New-Item -ItemType Directory "$build/assets"
+    Copy-Item -Recurse -LiteralPath "$PSScriptRoot/../docs/vision" -Destination "$build/assets/vision"
+    Invoke-BuildTool "$env:JAVA_HOME\bin\jar.exe" uf "$build/app.apk" -C "$build" assets
     Invoke-BuildTool "$tools\zipalign.exe" -f 4 "$build/app.apk" "$build/aligned.apk"
     Invoke-BuildTool "$tools\apksigner.bat" sign --ks "$env:USERPROFILE\.android\debug.keystore" --ks-key-alias androiddebugkey --ks-pass pass:android --key-pass pass:android --v4-signing-enabled false --out $dest "$build/aligned.apk"
     Invoke-BuildTool "$tools\apksigner.bat" verify $dest

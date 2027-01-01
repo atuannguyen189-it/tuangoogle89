@@ -12,7 +12,7 @@ const tap=s=>p.locator(s).tap();
 await p.evaluate(()=>tuanAction('voice'));assert.match(await p.innerText('#note'),/micro/);
 await p.evaluate(()=>tuanAction('translate'));assert(await p.isVisible('#tr'));await p.evaluate(()=>tuanBack());
 await p.evaluate(()=>tuanDictate('giá vàng & USD?'));let popup=ctx.waitForEvent('page');await tap('#google');let win=await popup;await win.waitForLoadState();assert.equal(new URL(win.url()).searchParams.get('q'),'giá vàng & USD?');await win.close();
-await tap('#openInfo');await tap('#jumpUpdate');await p.waitForFunction(()=>document.getElementById('release').textContent.includes('2.2'));await tap('.settingsTop .ib');
+await tap('#openInfo');await tap('#jumpUpdate');await p.waitForFunction(()=>document.getElementById('release').textContent.includes('2.3'));await tap('.settingsTop .ib');
 await p.fill('#q','Xin chào');await tap('#send');await p.waitForSelector('#msgs .acts');
 await tap('#openHs');await p.fill('#sr','xin chao');assert.equal(await p.locator('.hi').count(),1);await tap('#hback');
 await tap('#openInfo');await tap('#dataPrefs summary');await tap('#clear');await tap('#openHs');assert.equal(await p.locator('.hi').count(),0);

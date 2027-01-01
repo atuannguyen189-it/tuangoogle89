@@ -36,7 +36,7 @@ public class Main extends Activity {
         prefs.setAllowContentAccess(false);
         prefs.setGeolocationEnabled(false);
         prefs.setCacheMode(WebSettings.LOAD_NO_CACHE);
-        prefs.setUserAgentString(prefs.getUserAgentString()+" TuanGlass/2.2");
+        prefs.setUserAgentString(prefs.getUserAgentString()+" TuanGlass/2.3");
         page.setWebChromeClient(new WebChromeClient(){
             @Override public boolean onShowFileChooser(WebView w,ValueCallback<Uri[]> c,FileChooserParams p){
                 if(!trusted() || picker!=null)return false;
@@ -73,6 +73,21 @@ public class Main extends Activity {
             }
         });
         page.setWebViewClient(new WebViewClient(){
+            @Override public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request){
+                Uri uri=request.getUrl();
+                String prefix=HOME+"vision/";
+                String url=uri.toString();
+                if(!"GET".equals(request.getMethod()) || !url.startsWith(prefix)) return null;
+                String file=url.substring(prefix.length());
+                if(!file.matches("[a-zA-Z0-9_.-]+") || file.contains("..")) return null;
+                String type=file.endsWith(".js")?"application/javascript":
+                    file.endsWith(".json")?"application/json":
+                    file.endsWith(".wasm")?"application/wasm":"application/octet-stream";
+                try {
+                    return new WebResourceResponse(type,file.endsWith(".js")||file.endsWith(".json")?"UTF-8":null,
+                        getAssets().open("vision/"+file));
+                } catch(java.io.IOException unavailable){return null;}
+            }
             @Override public boolean shouldOverrideUrlLoading(WebView w,WebResourceRequest r){
                 if(!r.isForMainFrame())return false;
                 Uri u=r.getUrl();

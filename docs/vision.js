@@ -14,7 +14,7 @@ const localVision=(()=>{
   person:'người',bicycle:'xe đạp',car:'ô tô',motorcycle:'xe máy',airplane:'máy bay',bus:'xe buýt',train:'tàu hỏa',truck:'xe tải',boat:'thuyền',
   'traffic light':'đèn giao thông','fire hydrant':'trụ cứu hỏa','stop sign':'biển dừng','parking meter':'máy tính tiền đỗ xe',bench:'ghế dài',bird:'chim',cat:'mèo',dog:'chó',horse:'ngựa',sheep:'cừu',cow:'bò',elephant:'voi',bear:'gấu',zebra:'ngựa vằn',giraffe:'hươu cao cổ',backpack:'ba lô',umbrella:'ô',handbag:'túi xách',tie:'cà vạt',suitcase:'va li',frisbee:'đĩa bay',skis:'ván trượt tuyết',snowboard:'ván trượt tuyết','sports ball':'bóng',kite:'diều','baseball bat':'gậy bóng chày','baseball glove':'găng bóng chày',skateboard:'ván trượt',surfboard:'ván lướt sóng','tennis racket':'vợt',bottle:'chai','wine glass':'ly rượu',cup:'cốc',fork:'nĩa',knife:'dao',spoon:'thìa',bowl:'bát',banana:'chuối',apple:'táo',sandwich:'bánh mì kẹp',orange:'cam',broccoli:'súp lơ',carrot:'cà rốt','hot dog':'bánh mì kẹp xúc xích',pizza:'pizza',donut:'bánh vòng',cake:'bánh ngọt',chair:'ghế',couch:'ghế sofa','potted plant':'chậu cây',bed:'giường','dining table':'bàn ăn',toilet:'bồn cầu',tv:'tivi',laptop:'máy tính xách tay',mouse:'chuột máy tính',remote:'điều khiển',keyboard:'bàn phím','cell phone':'điện thoại',microwave:'lò vi sóng',oven:'lò nướng',toaster:'máy nướng bánh',sink:'bồn rửa',refrigerator:'tủ lạnh',book:'sách',clock:'đồng hồ',vase:'bình hoa',scissors:'kéo','teddy bear':'gấu bông','hair drier':'máy sấy tóc',toothbrush:'bàn chải đánh răng'
  };
- async function ocr(image){
+ async function ocr(image,wantsText){
    await script('tesseract.min.js');
    if(!reader)reader=Tesseract.createWorker(['vie','eng'],1,{
      workerPath:new URL('worker.min.js',base).href,workerBlobURL:false,
@@ -22,7 +22,7 @@ const localVision=(()=>{
      errorHandler:()=>{}
    }).catch(e=>{reader=null;throw e});
    const w=await reader;
-   const {data}=await w.recognize(image,{},{text:true,blocks:true});
+   const {data}=await w.recognize(image,{tessedit_pageseg_mode:wantsText?'6':'11'},{text:true,blocks:true});
    const lines=(data.blocks||[]).flatMap(b=>b.paragraphs||[]).flatMap(p=>p.lines||[])
     .filter(l=>l.confidence>=68&&/[\p{L}\d]{2}/u.test(l.text)&&l.text.replace(/[^\p{L}\d]/gu,'').length>=l.text.trim().length*.55).map(l=>l.text.trim());
    return (lines.join('\n')||(data.confidence>=78?data.text.trim():'')).slice(0,3000);
@@ -46,8 +46,9 @@ const localVision=(()=>{
    for(const h of hits){
      const animal=['dog','cat','horse','cow','sheep','bird','elephant','bear','zebra','giraffe'].includes(h.class);
      const name=(animal?'con ':'')+(labels[h.class]||h.class);
-     const [x,,w]=h.bbox,center=(x+w/2)/canvas.width;
-     const side=center<.34?'bên trái':center>.66?'bên phải':'ở giữa';
+     const [x,y,w,height]=h.bbox,center=(x+w/2)/canvas.width;
+     const vertical=(y+height/2)/canvas.height;
+     const side=(center<.34?'bên trái':center>.66?'bên phải':'ở giữa')+(vertical<.33?', phía trên':vertical>.67?', phía dưới':'');
      if(!groups.has(name))groups.set(name,{n:0,side});
      groups.get(name).n++;
    }
@@ -72,18 +73,19 @@ const localVision=(()=>{
      const parts=[];
      let failed=0;
      const wantsText=/doc chu|trich xuat|chep lai|van ban|ocr/.test(query);
+     const scene=wantsText?null:within(detect(canvas),45000).catch(()=>{failed++;return ''});
      if(!file.video||i===Math.floor(file.frames.length/2)){
-       progress('Đang đọc chữ trên ảnh…');
+       progress(scene?'Đang phân tích ảnh…':'Đang đọc chữ trên ảnh…');
        try{
-         const text=cleanText(await within(ocr(frame),40000));
+         const text=cleanText(await within(ocr(frame,wantsText),40000));
          if(text)parts.push('Chữ đọc được\n\n'+text);
        }catch{failed++}
      }
      signal.throwIfAborted();
-     if(!parts.length||(!wantsText&&parts[0].length<190)){
+     if(!parts.length||scene){
        progress('Đang nhận diện vật thể…');
        try{
-         const items=await within(detect(canvas),45000);
+         const items=await (scene||within(detect(canvas),45000));
          if(items)parts.unshift('Mình nhận ra '+items+'.');
        }catch{failed++}
      }

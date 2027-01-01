@@ -2,7 +2,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
 (async()=>{
  const b=await chromium.launch({channel:'chrome'});
  try{
- const p=await b.newPage({isMobile:true,hasTouch:true,viewport:{width:390,height:720},userAgent:'Mozilla/5.0 Android TuanGlass/2.2'});
+ const p=await b.newPage({isMobile:true,hasTouch:true,viewport:{width:390,height:720},userAgent:'Mozilla/5.0 Android TuanGlass/2.3'});
  p.setDefaultTimeout(14000);const errors=[];p.on('pageerror',e=>{console.log(e.message);errors.push(e.message)});p.on('requestfailed',r=>console.log(r.url().split('?')[0],r.failure()));p.on('popup',()=>errors.push('opened outside chat'));
  const url=process.argv[2]||require('url').pathToFileURL(process.cwd()+'/docs/index.html').href;
  await p.goto(url);

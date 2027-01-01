@@ -1,8 +1,8 @@
-# Tuấn Google 2.2
+# Tuấn Google 2.3
 
 Trợ lý tiếng Việt của Tuấn HUST cho Android và trình duyệt.
 
-**[Mở bản web](https://atuannguyen189-it.github.io/tuangoogle89/)** · **[Tải APK 2.2 thử nghiệm](https://github.com/atuannguyen189-it/tuangoogle89/raw/refs/heads/main/downloads/TuanGoogle-2.2.apk)**
+**[Mở bản web](https://atuannguyen189-it.github.io/tuangoogle89/)** · **[Tải APK 2.3 thử nghiệm](https://github.com/atuannguyen189-it/tuangoogle89/raw/refs/heads/main/downloads/TuanGoogle-2.3.apk)**
 
 [![Tuấn Google trên máy tính](preview/light.png)](https://atuannguyen189-it.github.io/tuangoogle89/)
 
@@ -36,20 +36,20 @@ Tối đa 5 tệp, 10 MB sau xử lý và 8 phần nội dung, gồm cả khung 
 
 ## Android và widget
 
-Bản 2.2 cài đè lên 2.0 và 2.1. Cần cập nhật APK để nút Hình ảnh mở Bộ sưu tập Android.
+Bản 2.3 cài đè lên 2.0, 2.1 và 2.2. APK chứa sẵn bộ nhận diện vật thể và đọc chữ. Khi gửi ảnh thông thường, ứng dụng chạy hai tác vụ song song. Cần cập nhật APK để nút Hình ảnh mở Bộ sưu tập Android.
 
-1. Cài APK 2.2 trên Android 10 trở lên rồi mở **Tuấn Google**. Bản thử nghiệm có mã gói `vn.tuan.glass`, cần Internet để tải giao diện. Tệp được ký bằng chứng chỉ debug.
+1. Cài APK 2.3 trên Android 10 trở lên rồi mở **Tuấn Google**. Bản thử nghiệm có mã gói `vn.tuan.glass`, cần Internet để tải giao diện. Tệp được ký bằng chứng chỉ debug.
 2. Nhấn giữ khoảng trống trên màn hình chính, chọn **Tiện ích → Tuấn Google** và kéo widget ra ngoài. Bốn biểu tượng mở trò chuyện, chuẩn bị nhập giọng nói, chọn ảnh và dịch. Nhấn micro trong ứng dụng để bắt đầu nói.
 3. Vào **⚙ → Cập nhật ↓** để kiểm tra phiên bản APK. Android cần bạn xác nhận cài đặt. Giao diện web tự cập nhật khi mở lại từ đầu sau khi GitHub Pages triển khai.
 
-Bản 2.2 cài song song với **Tuan Search** cũ vì khác chứng chỉ ký. Lịch sử và khóa cũ không tự chuyển sang. Nếu bản cũ vẫn tự nghe, hãy tắt “Hello Tuấn” trong ứng dụng cũ hoặc thu hồi quyền micro của ứng dụng đó trong Cài đặt Android.
+Bản 2.3 cài song song với **Tuan Search** cũ vì khác chứng chỉ ký. Lịch sử và khóa cũ không tự chuyển sang. Nếu bản cũ vẫn tự nghe, hãy tắt “Hello Tuấn” trong ứng dụng cũ hoặc thu hồi quyền micro của ứng dụng đó trong Cài đặt Android.
 
 Tệp `app-debug.apk` ở thư mục gốc là bản 1.1.0. [V1.1.2](https://github.com/atuannguyen189-it/tuangoogle89/releases/tag/V1.1.2) hiển thị 1.3.0 trên điện thoại. Đây là hai bản cũ.
 
-SHA-256 của APK 2.2
+SHA-256 của APK 2.3
 
 ```text
-c37ceaf03166703b08dfa29c922c9676e1e885a4e3efe1a287ecee13caa6d25b
+1665e0c74c3062d88a73b843819435e304931fe680dfc0bd9262c83cd224f70a
 ```
 
 ## Dữ liệu
