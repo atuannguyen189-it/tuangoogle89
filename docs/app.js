@@ -46,7 +46,7 @@ const ICON={
 const ic=n=>'<svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+ICON[n]+'</svg>';
 document.querySelectorAll('[data-ic]').forEach(e=>e.insertAdjacentHTML('afterbegin',ic(e.dataset.ic)));
 $('mic').innerHTML=ic('mic');
-$('send').innerHTML=ic('send');
+
 
 const LS=(k,d)=>{try{const v=localStorage.getItem('tuan.web.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}};
 const SS=(k,v)=>{try{localStorage.setItem('tuan.web.'+k,JSON.stringify(v))}catch(e){}};
@@ -472,10 +472,19 @@ document.querySelectorAll('[data-in]').forEach(b=>b.onclick=()=>{
 for(const id of['photo','video','lib','files'])$(id).onchange=e=>{load(e.target.files);e.target.value=''};
 
 /* ---------- Gửi câu hỏi, giọng nói ---------- */
+function fitComposer(){
+ const v=window.visualViewport;
+ const height=v&&v.scale===1?Math.min(innerHeight,v.height):innerHeight;
+ document.body.style.setProperty('--view-height',height+'px');
+ document.body.classList.toggle('compact-input',height<325);
+}
+fitComposer();
+window.visualViewport?.addEventListener('resize',fitComposer);
+addEventListener('resize',fitComposer);
 function grow(){const q=$('q');q.style.height='auto';q.style.height=Math.min(q.scrollHeight,140)+'px'}
 const setQ=v=>{$('q').value=v;grow()};
 $('q').addEventListener('input',grow);
-$('q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&matchMedia('(pointer:fine)').matches){e.preventDefault();$('ask').requestSubmit()}});
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&!e.repeat&&e.keyCode!==229){e.preventDefault();if(!busy)$('ask').requestSubmit($('send'))}});
 function submit(q){
   q=q.normalize('NFC');
   ask(q);
@@ -483,8 +492,10 @@ function submit(q){
 $('ask').onsubmit=e=>{
   e.preventDefault();
   const q=$('q').value.trim();
-  if(busy)return abort();if(!q&&!att.length)return toast('Hãy nhập câu hỏi hoặc chọn ảnh.');if(!apiKey&&!att.length&&!procN&&q){$('q').blur();$('google').click();return}
-  if(procN)return toast('Đang xử lý hình…');
+  if(busy)return abort();
+  if(procN)return toast('Đang xử lý tệp…');
+  if(!q&&!att.length){$('q').focus();return toast('Nhập câu hỏi hoặc chọn tệp.')}
+  if(!apiKey&&!att.length){$('q').blur();$('google').click();return}
   if(!apiKey)return settings(true);
 
   setQ('');$('q').blur();submit(q);
@@ -752,11 +763,11 @@ function rememberQuery(q){
 }
 function updateSend(){
  const ai=!!apiKey||att.length>0;
- const label=busy?'Dừng':ai?'Gửi':'Tìm Google';
- $('send').title=label;$('send').setAttribute('aria-label',label);
- $('send').innerHTML=ic(busy?'stop':ai?'send':'web');
- $('q').placeholder=ai?'Nhập câu hỏi…':'Tìm trên Google…';
- if(!apiKey&&att.length){$('q').placeholder='Gửi tệp cần kết nối Gemini';$('send').title='Kết nối Gemini để gửi';$('send').setAttribute('aria-label',$('send').title)}
+ const button=$('send'),label=busy?'Dừng':'Gửi';
+ button.title=busy?'Dừng trả lời':apiKey?'Gửi cho Gemini':att.length?'Kết nối Gemini để gửi tệp':'Gửi truy vấn đến Google';
+ button.setAttribute('aria-label',label);
+ button.innerHTML=ic(busy?'stop':'send')+'<span>'+label+'</span>';
+ $('q').placeholder=!apiKey&&att.length?'Gửi tệp cần kết nối Gemini':ai?'Nhập câu hỏi…':'Tìm trên Google…';
 }
 function paintInput(){
  updateSend();

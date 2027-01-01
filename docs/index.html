@@ -60,7 +60,7 @@
   <div id="note" role="status"></div>
   <form id="ask" class="comp">
     <div class="tray" id="tray" hidden></div>
-    <textarea id="q" rows="1" placeholder="Tìm trên Google…" aria-label="Câu hỏi" autocomplete="off"></textarea>
+    <textarea id="q" enterkeyhint="send" rows="1" placeholder="Tìm trên Google…" aria-label="Câu hỏi" autocomplete="off"></textarea>
     <div class="tools">
       <div class="attachWrap">
         <button type="button" id="attach" class="ib" data-ic="plus" aria-label="Đính kèm" aria-expanded="false" aria-controls="attachList"></button>
@@ -74,7 +74,7 @@
       <span class="sp"></span><button type="button" class="ib" id="google" data-ic="web" aria-label="Tìm trên Google không cần khóa"></button>
       <button type="button" id="mic" aria-label="Nhập bằng giọng nói" hidden></button>
       <button type="button" id="direct" class="ib" aria-label="Hỏi đáp trực tiếp bằng giọng nói" hidden><svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M3 10v4m4-8v12m5-16v20m5-16v12m4-8v4"/></svg></button>
-      <button id="send" aria-label="Tìm Google"></button>
+      <button type="submit" id="send" aria-label="Gửi"><span data-ic="send"></span>Gửi</button>
     </div>
   </form>
   <input type="file" id="photo" accept="image/*" capture="environment" hidden>

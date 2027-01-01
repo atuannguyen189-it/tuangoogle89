@@ -8,8 +8,8 @@ Trợ lý tiếng Việt của Tuấn HUST cho Android và trình duyệt.
 
 ## Bắt đầu
 
-- **Tìm nhanh** bằng cách nhập từ khóa rồi bấm quả địa cầu. Các lối tắt mở Google Maps, Gemini, Google Dịch và Google Hình ảnh. Không cần khóa API. Một số dịch vụ có thể yêu cầu đăng nhập Google.
-- **Hỏi AI** trong ứng dụng bằng cách chọn ⚙ → Gemini trong ứng dụng và nhập khóa cá nhân từ [Google AI Studio](https://aistudio.google.com/apikey). Nhập câu hỏi, đính kèm hình ảnh hoặc video rồi nhấn nút gửi. Video được phân tích qua một số khung hình.
+- **Tìm nhanh** bằng cách nhập từ khóa rồi bấm **Gửi**. Các lối tắt mở Google Maps, Gemini, Google Dịch và Google Hình ảnh. Không cần khóa API. Một số dịch vụ có thể yêu cầu đăng nhập Google.
+- **Hỏi AI** trong ứng dụng bằng cách chọn ⚙ → Gemini trong ứng dụng và nhập khóa cá nhân từ [Google AI Studio](https://aistudio.google.com/apikey). Nhập câu hỏi, đính kèm hình ảnh hoặc video rồi nhấn **Gửi**. Nhấn Enter để gửi hoặc Shift + Enter để xuống dòng. Video được phân tích qua một số khung hình.
 - **Hỏi đáp** nhận một câu nói, gửi câu hỏi đến Gemini và đọc câu trả lời nếu thiết bị hỗ trợ. Nút micro chỉ nhập văn bản để bạn sửa trước khi gửi. Không có chế độ nghe liên tục.
 - **AI + Web** tự chọn cách tra cứu. **Tra web** yêu cầu công cụ tìm kiếm. **Giải đáp** trả lời không dùng công cụ tra cứu web của Gemini. Khi không có nguồn trả về, hãy kiểm chứng thông tin quan trọng.
 
