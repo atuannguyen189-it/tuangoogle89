@@ -1,50 +1,52 @@
-# Tuấn Google · Tuan Search
+# Tuấn Google 2.0
 
-Trợ lý tiếng Việt của Tuấn HUST dành cho trình duyệt và Android.
+Trợ lý tiếng Việt của Tuấn HUST cho Android và trình duyệt.
 
-**[Mở bản web](https://atuannguyen189-it.github.io/tuangoogle89/)** · [Tải APK thử nghiệm V1.1.2](https://github.com/atuannguyen189-it/tuangoogle89/releases/download/V1.1.2/app-debug.apk) · [Các bản phát hành](https://github.com/atuannguyen189-it/tuangoogle89/releases)
+**[Mở bản web](https://atuannguyen189-it.github.io/tuangoogle89/)** · **[Tải APK 2.0 thử nghiệm](https://github.com/atuannguyen189-it/tuangoogle89/raw/refs/heads/main/downloads/TuanGoogle-2.0.apk)**
 
-[![Giao diện sáng của Tuấn Google](preview/light.png)](https://atuannguyen189-it.github.io/tuangoogle89/)
+[![Tuấn Google trên máy tính](preview/light.png)](https://atuannguyen189-it.github.io/tuangoogle89/)
 
-## Bắt đầu trên web
+## Bắt đầu
 
-1. Chọn **Kết nối Gemini** và nhập khóa cá nhân từ [Google AI Studio](https://aistudio.google.com/apikey).
-2. Nhập câu hỏi hoặc chọn một gợi ý để sửa trước khi gửi. Bạn có thể đính kèm ảnh hoặc video. Với video, trợ lý phân tích một số khung hình.
-3. Nhấn biểu tượng máy bay giấy để gửi. Khi trợ lý đang trả lời, nút này chuyển thành nút dừng.
+- **Tìm nhanh** bằng cách nhập từ khóa rồi bấm biểu tượng quả địa cầu để mở Google. Không cần khóa API.
+- **Hỏi AI** bằng cách chọn Kết nối Gemini và nhập khóa cá nhân từ [Google AI Studio](https://aistudio.google.com/apikey). Nhập câu hỏi, đính kèm hình ảnh hoặc video rồi nhấn nút gửi. Video được phân tích qua một số khung hình.
+- **Hỏi đáp** nhận một câu nói, gửi câu hỏi đến Gemini và đọc câu trả lời nếu thiết bị hỗ trợ. Nút micro chỉ nhập văn bản để bạn sửa trước khi gửi. Không có chế độ nghe liên tục.
+- **AI + Web** tự chọn cách tra cứu. **Tra web** yêu cầu công cụ tìm kiếm. **Giải đáp** trả lời không dùng công cụ tra cứu web của Gemini. Khi không có nguồn trả về, hãy kiểm chứng thông tin quan trọng.
 
-| Biểu tượng | Thao tác |
+| Biểu tượng | Chức năng |
 | --- | --- |
-| Dấu cộng | Mở cuộc trò chuyện mới |
-| Đồng hồ | Tìm, mở lại hoặc xóa cuộc trò chuyện |
+| Dấu cộng | Trò chuyện mới |
+| Đồng hồ | Tìm lịch sử cả khi gõ không dấu, mở lại hoặc xóa |
 | Dịch | Dịch hai chiều, đọc và sao chép |
-| Mặt trăng hoặc mặt trời | Chuyển sáng và tối |
-| Chữ i | Chọn giao diện theo hệ thống, quản lý khóa, xóa lịch sử, kiểm tra APK |
-| Micro | Nhập bằng giọng nói nếu trình duyệt hỗ trợ |
+| Mặt trăng hoặc mặt trời | Đổi sáng và tối |
+| Chữ i | Cập nhật, chọn giao diện theo hệ thống, quản lý khóa và lịch sử |
 
-<details><summary>Xem chế độ tối trên điện thoại</summary>
-<p><img src="preview/dark.png" width="320" alt="Giao diện tối trên điện thoại"></p>
+<details><summary>Xem chế độ tối</summary>
+<img src="preview/dark.png" width="320" alt="Giao diện tối trên điện thoại">
 </details>
 
-## Dữ liệu và chi phí
+## Android và widget
 
-- Web giữ khóa Gemini trong bộ nhớ đến khi bạn quên khóa, tải lại hoặc đóng trang. Lịch sử lưu trong trình duyệt. Trên máy dùng chung, hãy xóa cả lịch sử và khóa sau khi dùng.
-- Nội dung gửi, ngữ cảnh liên quan và ảnh được chuyển đến Google để xử lý. Truy vấn tìm hình có thể được gửi đến Wikimedia Commons. Nhận dạng giọng nói tùy thuộc dịch vụ của trình duyệt. Bản web không yêu cầu GPS.
-- Mô hình, hạn mức và chi phí phụ thuộc tài khoản Gemini. Hãy kiểm tra câu trả lời quan trọng và tránh gửi thông tin nhạy cảm.
+1. Cài APK 2.0 trên Android 10 trở lên rồi mở **Tuấn Google**. Bản thử nghiệm có mã gói `vn.tuan.glass`, cần Internet để tải giao diện. Tệp được ký bằng chứng chỉ debug.
+2. Nhấn giữ khoảng trống trên màn hình chính, chọn **Tiện ích → Tuấn Google** và kéo widget ra ngoài. Bốn biểu tượng mở trò chuyện, chuẩn bị nhập giọng nói, chọn ảnh và dịch. Nhấn micro trong ứng dụng để bắt đầu nói.
+3. Vào **ⓘ → Cập nhật ↓** để kiểm tra phiên bản APK. Android cần bạn xác nhận cài đặt. Giao diện web tự cập nhật khi mở lại từ đầu sau khi GitHub Pages triển khai.
 
-## Android
+Bản 2.0 cài song song với **Tuan Search** cũ vì khác chứng chỉ ký. Lịch sử và khóa cũ không tự chuyển sang. Nếu bản cũ vẫn tự nghe, hãy tắt “Hello Tuấn” trong ứng dụng cũ hoặc thu hồi quyền micro của ứng dụng đó trong Cài đặt Android.
 
-Dùng Android 10 trở lên. Tệp trong [V1.1.2](https://github.com/atuannguyen189-it/tuangoogle89/releases/tag/V1.1.2) có tên **Tuan Search 1.3.0** trên thiết bị. Tệp ở thư mục gốc là bản cũ 1.1.0. Cả hai là bản thử nghiệm. Giao diện kính mới hiện có trên web.
+Tệp `app-debug.apk` ở thư mục gốc là bản 1.1.0. [V1.1.2](https://github.com/atuannguyen189-it/tuangoogle89/releases/tag/V1.1.2) hiển thị 1.3.0 trên điện thoại. Đây là hai bản cũ.
 
-APK có thể lưu khóa trên thiết bị và gửi vị trí kèm câu hỏi khi được cấp quyền. Bạn có thể từ chối quyền vị trí. Chỉ cấp quyền micro khi muốn dùng giọng nói.
-
-SHA-256 của APK trong V1.1.2
+SHA-256 của APK 2.0
 
 ```text
-db39bde6ba5fc45c6071dd878ac4028aec90e4d78a45a61b9187104969c935b0
+1211e858738def8bdc75c82434c010bb0cbebf397ed2bc2fdfc1594f912a3088
 ```
 
-## Cập nhật
+## Dữ liệu
 
-GitHub Pages triển khai thư mục [docs](docs/) từ nhánh `main`. Tải lại trang sau khi triển khai để dùng bản mới. Mở Cài đặt để kiểm tra bản APK mới nhất trên GitHub, kể cả bản thử nghiệm. Android cần người dùng xác nhận cài đặt.
+Khóa Gemini chỉ giữ trong bộ nhớ cho phiên mở trang. Lịch sử lưu trên máy. Trên máy dùng chung, xóa lịch sử và quên khóa sau khi dùng. Câu hỏi, ngữ cảnh liên quan và ảnh đã gửi được chuyển đến Google. Tìm hình có thể gửi từ khóa đến Wikimedia Commons. Nhập giọng nói dùng dịch vụ của thiết bị hoặc trình duyệt. Chi phí và hạn mức tùy tài khoản Gemini.
 
-Để chạy thử trên máy, mở máy chủ tĩnh trong thư mục `docs` bằng `python -m http.server 8080` rồi truy cập `http://localhost:8080`. Không đưa khóa cá nhân vào mã nguồn hoặc báo lỗi.
+## Mã nguồn
+
+- [Web](docs/) chạy trên GitHub Pages từ thư mục `docs` của nhánh `main`.
+- [Ứng dụng và widget](android/) dùng Android SDK 34, Build Tools 36.0.0 và JDK. Chạy `./android/build.ps1` trên Windows với khóa debug cục bộ. Bản dựng mới ghi vào `downloads`. Đổi tên và phiên bản trong tập lệnh, manifest, User-Agent và [android.json](docs/android.json) trước khi phát hành bản mới.
+- [Kiểm thử](tests/) dùng Node.js, Playwright và Chrome. Chạy từ thư mục gốc. Các ca hỏi đáp dùng phản hồi mô phỏng, không cần khóa thật.

@@ -59,7 +59,7 @@ const getKey=()=>{if(!apiKey)throw {code:'not_granted'};return apiKey};
     let r, mapsFail = false;
     for (const tools of toolSets) {
       r = await call(tools);
-      if (r.ok || ![400,403,404].includes(r.status)) break;
+      if (r.ok || ![400,403,404].includes(r.status) || o.requireSearch && tools.length===1) break;
       if (tools.includes('maps') && [400, 403, 404].includes(r.status)) mapsFail = true;
     }
     if (r.ok && mapsFail) sessionStorage.setItem('gmapsBad', String(Date.now()));
@@ -84,7 +84,8 @@ const getKey=()=>{if(!apiKey)throw {code:'not_granted'};return apiKey};
         const mp = item && item.maps;
         if (mp && mp.uri && !places.some(x => x.uri === mp.uri)) places.push({ title: mp.title || 'Địa điểm', uri: mp.uri });
         const w = item && item.web;
-        if (!w || !w.uri) continue;
+        if (!w || !/^https?:\/\//i.test(w.uri)) continue;
+        try{new URL(w.uri)}catch{continue}
         const key = w.uri;
         if (!sourceMap.has(key)) sourceMap.set(key, { title: w.title || new URL(w.uri).hostname, url: w.uri });
       }
@@ -96,7 +97,7 @@ const getKey=()=>{if(!apiKey)throw {code:'not_granted'};return apiKey};
       const c = d.candidates && d.candidates[0];
       if (!c) return;
       collectGrounding(c);
-      const piece = ((c.content && c.content.parts) || []).map(p => p.text || '').join('');
+      const piece = ((c.content && c.content.parts) || []).filter(p=>!p.thought).map(p => p.text || '').join('');
       if (piece) { text += piece; if (o.onText) o.onText({ text }); }
       if (c.finishReason === 'MAX_TOKENS') truncated = true;
     };

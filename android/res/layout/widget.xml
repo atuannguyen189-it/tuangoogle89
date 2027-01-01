@@ -1,0 +1,6 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:background="@drawable/glass" android:orientation="horizontal">
+ <ImageView android:id="@+id/chat" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:padding="8dp" android:scaleType="centerInside" android:contentDescription="Trò chuyện" android:src="@drawable/logo"/>
+ <ImageView android:id="@+id/voice" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:padding="8dp" android:scaleType="centerInside" android:contentDescription="Nhập giọng nói" android:src="@drawable/voice"/>
+ <ImageView android:id="@+id/photo" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:padding="8dp" android:scaleType="centerInside" android:contentDescription="Chọn ảnh" android:src="@drawable/photo"/>
+ <ImageView android:id="@+id/translate" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:padding="8dp" android:scaleType="centerInside" android:contentDescription="Dịch hai chiều" android:src="@drawable/translate"/>
+</LinearLayout>

@@ -1,5 +1,20 @@
 const $=id=>document.getElementById(id);
-const tts=window.speechSynthesis;
+let tts=window.speechSynthesis;
+const android=navigator.userAgent.includes('TuanGlass/');
+if(android)window.addEventListener('message',e=>{
+ if(e.data!=='tts'||!e.ports.length||e.source)return;
+ const port=e.ports[0];let current,id=0;
+ port.onmessage=ev=>{
+   const [n,type]=ev.data.split(':');
+   if(Number(n)!==id||!current)return;
+   const job=current;current=null;
+   if(type==='end')job.onend();else job.onerror();
+ };
+ tts={
+   cancel(){current=null;port.postMessage(JSON.stringify({cancel:true}))},
+   speak(u){current=u;port.postMessage(JSON.stringify({id:++id,text:u.text,lang:u.lang}))}
+ };
+});
 const ICON={
   copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/>',
   spk:'<path d="M4 9h4l5-4v14l-5-4H4zM16.5 9a4 4 0 010 6M19 6.5a8 8 0 010 11"/>',
@@ -37,7 +52,7 @@ const MK=/\[\[(IMG|DRAW):\s*([^\]]*?)\s*\]\]/g;
 const vis=t=>(t||'').replace(MK,'').replace(/\[\[[^\]]*$/,'').trim();
 
 let sample=null,limits=null,att=[],procN=0,ctl=null,lang='vi-VN',busy=false,speaking=false,speakMsg=null,lastSpoken='',run=0;
-let convs=LS('convs2',[]),cur=null,voiceMode=false,where=null,whereAt=0,whereWait=null,stick=true,dict=null,noLang=false,heard='',pause;
+let convs=LS('convs2',[]),cur=null,voiceMode=false,stick=true;
 const boot=Promise.resolve();sample=gemini;gemini.limits().then(v=>limits=v);
 /* ---------- tiện ích ---------- */
 let toastT;
@@ -210,7 +225,7 @@ function spoken(t){
 function refreshActs(){if(cur)cur.msgs.forEach(m=>m.ac&&fillActs(m))}
 function stop(){run++;speaking=false;if(tts)tts.cancel();refreshActs()}
 function speak(txt,lg){
-  if(!tts||!txt)return;
+  if(!tts)return toast('Chưa có giọng đọc trên thiết bị.');if(!txt)return;
   stop();lastSpoken=txt;
   const chunks=(txt.match(/[^.!?。！？]+[.!?。！？]*/g)||[txt]).map(s=>s.trim()).filter(Boolean);
   const id=++run;let n=0;speaking=true;refreshActs();
@@ -218,7 +233,7 @@ function speak(txt,lg){
     if(id!==run)return;
     const c=chunks[n++];
     if(!c){speaking=false;refreshActs();return}
-    const u=new SpeechSynthesisUtterance(c);u.lang=lg||lang;
+    const u=android?{text:c}:new SpeechSynthesisUtterance(c);u.lang=lg||lang;
     u.onend=next;u.onerror=()=>{if(id===run){speaking=false;refreshActs();note('Thiết bị chưa phát được giọng đọc.')}};
     tts.speak(u);
   };
@@ -239,7 +254,7 @@ function parse(t){
   return{lang:m&&m[1],key:k&&k[1].trim(),body:body.trim()};
 }
 function rules(want,o){
-  return 'You are Tuấn, a capable, professional Vietnamese-first AI assistant in Tuan Search. Your job is to understand the real goal, reason carefully, solve practical tasks, and communicate clearly. Reply in '+(want==='auto'?'the language of the latest user message':'the language '+want)+'.\n\nCORE BEHAVIOR: Be accurate before being agreeable. Never invent facts, sources, quotes, prices, dates, addresses, capabilities, or actions. Separate verified facts from estimates and assumptions. If the request is ambiguous, ask one concise clarifying question only when necessary; otherwise state a reasonable assumption. If information is unavailable or conflicting, say so plainly. Do not claim you searched, opened, saved, sent, booked, or changed anything unless the tool result confirms it.\n\nRESEARCH: For questions about current events, changing facts, local places, businesses, products, laws, prices, software versions, technical documentation, or recommendations, use Google Search grounding. Prefer official primary sources, government or manufacturer documentation, and direct business pages; use reputable independent sources to cross-check. Search broadly enough to answer the actual question. Compare dates and distinguish publication date from event date. When sources disagree, explain the disagreement. Use only sources that support the statements. Do not imply that search covers the entire internet. If no grounding sources are returned, do not fabricate citations; explain the limitation.\n\nLOCAL PLACES: For nearby places, shops, services or directions, use the Google Maps data. Answer like Gemini: a numbered list of real places, each with name, address, approximate distance, rating, opening hours and phone when known, then one short offer to narrow down. Never answer with vague areas or generic advice, and never invent a place; if Maps data is missing, say so.\n\nANSWER QUALITY: Start with the direct answer. Use headings and numbered steps for procedures, tables for meaningful comparisons, concise bullets for options, and code blocks for code. Include practical examples when they clarify. For technical troubleshooting, give likely cause, how to verify, then safe steps in order. For calculations, show the formula and result. For work deliverables, produce copy-ready output. Avoid filler, repeated conclusions, and unnecessary greetings.\n\nPERSONALITY: Professional, calm, clear, warm and respectful. Keep a composed assistant tone. Use humor sparingly, only when the user is clearly joking or explicitly asks for it. Do not tease, flirt, use slang, make sarcastic remarks, or add playful punchlines to ordinary answers. For work, technical, factual, and serious topics, be direct and focused. Match the user\'s level of formality.\n\nSAFETY AND PRIVACY: Do not expose API keys, tokens, passwords, private account data, or personal details. Ask before destructive or externally visible actions. For medical, legal, and financial topics, provide careful general information, identify uncertainty, and recommend a qualified professional for consequential decisions.\n\nMEDIA: If the user wants to SEE photos, add [[IMG: short English search query]] (at most 2 lines). If the user asks to create an image, add [[DRAW: detailed English prompt]]. If images are supplied without a question, describe visible details and uncertainty without guessing identity. If supplied frames are from a video, treat them as one video.\n\nVOICE: Write naturally for speech; avoid reading raw URLs, excessive symbols, or huge tables aloud.\n\nOUTPUT FORMAT: First line only the BCP-47 tag of your reply language in brackets, e.g. [vi-VN]. Then the answer. Last line must be KEY: followed by a short search query (or NONE if no web search is relevant).';
+  return 'Interpret brief keywords and Vietnamese without accents in context. Answer a topic directly with a definition or useful overview. If meaning is ambiguous, ask for the missing detail. For search requests provide links only when verified by the tool. You are Tuấn, a capable, professional Vietnamese-first AI assistant in Tuan Search. Your job is to understand the real goal, reason carefully, solve practical tasks, and communicate clearly. Reply in '+(want==='auto'?'the language of the latest user message':'the language '+want)+'.\n\nCORE BEHAVIOR: Be accurate before being agreeable. Never invent facts, sources, quotes, prices, dates, addresses, capabilities, or actions. Separate verified facts from estimates and assumptions. If the request is ambiguous, ask one concise clarifying question only when necessary; otherwise state a reasonable assumption. If information is unavailable or conflicting, say so plainly. Do not claim you searched, opened, saved, sent, booked, or changed anything unless the tool result confirms it.\n\nRESEARCH: For questions about current events, changing facts, local places, businesses, products, laws, prices, software versions, technical documentation, or recommendations, use Google Search grounding. Prefer official primary sources, government or manufacturer documentation, and direct business pages; use reputable independent sources to cross-check. Search broadly enough to answer the actual question. Compare dates and distinguish publication date from event date. When sources disagree, explain the disagreement. Use only sources that support the statements. Do not imply that search covers the entire internet. If no grounding sources are returned, do not fabricate citations; explain the limitation.\n\nLOCAL PLACES: For nearby places, shops, services or directions, use the Google Maps data. Answer like Gemini: a numbered list of real places, each with name, address, approximate distance, rating, opening hours and phone when known, then one short offer to narrow down. Never answer with vague areas or generic advice, and never invent a place; if Maps data is missing, say so.\n\nANSWER QUALITY: Start with the direct answer. Use headings and numbered steps for procedures, tables for meaningful comparisons, concise bullets for options, and code blocks for code. Include practical examples when they clarify. For technical troubleshooting, give likely cause, how to verify, then safe steps in order. For calculations, show the formula and result. For work deliverables, produce copy-ready output. Avoid filler, repeated conclusions, and unnecessary greetings.\n\nPERSONALITY: Professional, calm, clear, warm and respectful. Keep a composed assistant tone. Use humor sparingly, only when the user is clearly joking or explicitly asks for it. Do not tease, flirt, use slang, make sarcastic remarks, or add playful punchlines to ordinary answers. For work, technical, factual, and serious topics, be direct and focused. Match the user\'s level of formality.\n\nSAFETY AND PRIVACY: Do not expose API keys, tokens, passwords, private account data, or personal details. Ask before destructive or externally visible actions. For medical, legal, and financial topics, provide careful general information, identify uncertainty, and recommend a qualified professional for consequential decisions.\n\nMEDIA: If the user wants to SEE photos, add [[IMG: short English search query]] (at most 2 lines). If the user asks to create an image, add [[DRAW: detailed English prompt]]. If images are supplied without a question, describe visible details and uncertainty without guessing identity. If supplied frames are from a video, treat them as one video.\n\nVOICE: Write naturally for speech; avoid reading raw URLs, excessive symbols, or huge tables aloud.\n\nOUTPUT FORMAT: First line only the BCP-47 tag of your reply language in brackets, e.g. [vi-VN]. Then the answer. Last line must be KEY: followed by a short search query (or NONE if no web search is relevant).';
 }
 function setBusy(b){busy=b;$('send').innerHTML=ic(b?'stop':'send');$('send').setAttribute('aria-label',b?'Dừng':'Gửi')}
 function abort(){
@@ -273,7 +288,6 @@ async function media(m,marks,signal){
   if(gen.length)m.gen=gen;
   if(!imgs.length&&!gen.length)m.media=m.err2?'Không lấy được hình: '+m.err2:'Không tìm thấy hình phù hợp.';
 }
-const NEEDS=/(?<![\p{L}\p{N}])(hôm nay|hôm qua|ngày mai|hiện nay|hiện tại|bây giờ|mới nhất|gần đây|tin tức|thời sự|giá|tỷ giá|tỉ giá|chứng khoán|kết quả|tỷ số|lịch thi đấu|bảng xếp hạng|bao nhiêu tiền|tổng thống|thủ tướng|chủ tịch|ceo|202\d|today|tonight|tomorrow|latest|news|price|score|results?|currently|right now|who is|ai là|là ai|trending|so sánh|đánh giá|review|hướng dẫn mới|quy định|luật hiện hành|phiên bản|cập nhật|tài liệu|nguồn chính thức|địa chỉ|cửa hàng|quán|bệnh viện|trường học|dịch vụ|sản phẩm|mua ở đâu|tốt nhất|gần tôi|near me|official|documentation|research|study)(?![\p{L}\p{N}])/iu;
 const framesOf=fs=>(fs||[]).flatMap(f=>f.frames).slice(0,(limits&&limits.images&&limits.images.maxCount)||5);
 const imgPrompt=fs=>'Phân tích tổng thể '+(fs.some(f=>f.video)?'video (các khung hình)':fs.length>1?'các hình ảnh':'hình ảnh')+' này: nói rõ đây là gì hoặc cảnh gì, các chi tiết đáng chú ý (đồ vật, người, chữ trong hình, màu sắc, bối cảnh) và nếu hữu ích thì công dụng hoặc ý nghĩa. Trả lời khoảng 4 đến 6 câu ngắn, dễ hiểu.';
 async function ask(q,o={}){
@@ -306,7 +320,7 @@ async function ask(q,o={}){
   
   if(c!==ctl)return;
   const want=$('lang').value;
-  const opts={signal:c.signal,mode:LOCAL.test(mq)?'maps':NEEDS.test(mq)?'search':'',latLng:where&&where.lat!=null?{latitude:where.lat,longitude:where.lon}:null,onText:({text:t})=>{if(c===ctl){am.c=parse(t).body;queueFill(am)}}};
+  const opts={signal:c.signal,mode:queryMode(mq,files.length),requireSearch:$('strategy').value==='search',onText:({text:t})=>{if(c===ctl){am.c=parse(t).body;queueFill(am)}}};
   const imgs=framesOf(files);
   try{
     const r=await sample([{role:'system',content:rules(want,{video:files.some(f=>f.video)})},...prev,{role:'user',content:mq,images:imgs.length?imgs:undefined}],opts);
@@ -323,10 +337,11 @@ async function ask(q,o={}){
       const unique=r.sources.filter((x,i,a)=>x.url&&a.findIndex(y=>y.url===x.url)===i).slice(0,8);
       if(unique.length)am.c+='\n\n**Nguồn tham khảo**\n'+unique.map((x,i)=>(i+1)+'. ['+(x.title||'Nguồn '+(i+1)).replace(/[\[\]]/g,'')+']('+x.url+')').join('\n');
     }
-    am.k=p.key;am.lg=lang;am.pending=false;
+    if(opts.mode&&!r.sources?.length&&!r.places?.length)am.c+='\n\nChưa có nguồn web để xác minh câu trả lời này.';
+    am.k=p.key&&!/^none$/i.test(p.key)?p.key:(text||null);am.lg=lang;am.pending=false;
     if(fillT){clearTimeout(fillT);fillT=null}
     fillA(am);saveConvs();toBottom(false);setBusy(false);
-    if(autoRead())say(am);
+    if(autoRead()||o.direct)say(am);
     if(marks.length){
       try{await media(am,marks,c.signal)}catch(e){am.media=null}
       if(c===ctl||!ctl){fillA(am);saveConvs();toBottom(false)}
@@ -347,6 +362,7 @@ function regen(){
   ask(u.q||u.c,{label:u.c,att:u.att});
 }
 function newChat(){
+  uploadId++;setQ("");
   stop();abort();cur=null;att=[];renderTray();renderAll();note('');
 }
 
@@ -398,8 +414,10 @@ function renderTray(){
   });
   if(procN){const w=document.createElement('div');w.className='att wait';w.innerHTML='<i class="spin"></i>';t.append(w)}
 }
+let uploadId=0;
 const MAXATT=5;
 async function load(list){
+  const id=uploadId;
   list=[...(list||[])].filter(f=>!f.type||/^(image|video)/.test(f.type));
   if(!list.length)return;
   await boot;
@@ -407,7 +425,7 @@ async function load(list){
   for(const file of list){
     if(att.length+procN>=MAXATT){toast('Tối đa '+MAXATT+' ảnh hoặc video mỗi lần gửi');break}
     procN++;renderTray();note('Đang xử lý hình…');
-    try{att.push(await prep(file));note('')}
+    try{const a=await prep(file);if(id!==uploadId)return;att.push(a);note('')}
     catch(e){note('Không đọc được tệp này. Hãy chụp ảnh hoặc chọn tệp khác.')}
     finally{procN--}
     renderTray();
@@ -417,15 +435,12 @@ document.querySelectorAll('[data-in]').forEach(b=>b.onclick=()=>{stop();$(b.data
 for(const id of['photo','video','lib'])$(id).onchange=e=>{load(e.target.files);e.target.value=''};
 
 /* ---------- Gửi câu hỏi, giọng nói ---------- */
-const WAKE=/(?<!\p{L})(?:(?:hello|helo|halo|hê lô|hế lô|hey|hi|chào|a lô|alo)[\s,.!]+(?:anh\s+)?tu[aâấầ]n|tu[aấ]n\s+ơi)(?!\p{L})[\s,.!?:]*/iu;
-function greet(){stop();speak('Dạ, Tuấn nghe đây! Bạn cần gì?','vi-VN')}
 function grow(){const q=$('q');q.style.height='auto';q.style.height=Math.min(q.scrollHeight,140)+'px'}
 const setQ=v=>{$('q').value=v;grow()};
 $('q').addEventListener('input',grow);
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&matchMedia('(pointer:fine)').matches){e.preventDefault();$('ask').requestSubmit()}});
 function submit(q){
   q=q.normalize('NFC');
-  if(q){const m=q.match(WAKE);if(m&&m.index<2){q=q.slice(m.index+m[0].length).trim();if(!q&&!att.length)return greet()}}
   ask(q);
 }
 $('ask').onsubmit=e=>{
@@ -435,14 +450,14 @@ $('ask').onsubmit=e=>{
   if(procN)return toast('Đang xử lý hình, chờ một chút…');
   setQ('');$('q').blur();submit(q);
 };
-const plain=s=>s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
-function resumeWake(){}
+const plain=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/đ/g,'d').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+
 addEventListener('pagehide',stop);
 
 /* ---------- Gợi ý câu hỏi ---------- */
 let checked=false;
 const modal=$('settings');
-function settings(){modal.showModal();if(!checked){checked=true;$('check').click()}if(!apiKey)$('key').focus()}
+function settings(){stop();modal.showModal();if(!checked){checked=true;$('check').click()}$('options').scrollTop=0;sizeSettings()}
 $('openInfo').onclick=$('connect').onclick=settings;
 $('keys').onsubmit=e=>{
   e.preventDefault();
@@ -460,16 +475,14 @@ $('check').onclick=async()=>{
   const el=$('release'),a=$('download');
   $('check').disabled=true;el.textContent='Đang kiểm tra GitHub…';
   try{
-    const r=await fetch('https://api.github.com/repos/atuannguyen189-it/tuangoogle89/releases',{cache:'no-store',signal:AbortSignal.timeout(10000)});
+    const r=await fetch('android.json',{cache:'no-store',signal:AbortSignal.timeout(10000)});
     if(!r.ok)throw Error();
-    const releases=(await r.json()).filter(x=>!x.draft).sort((a,b)=>Date.parse(b.published_at)-Date.parse(a.published_at));
-    for(const v of releases){
-      const file=v.assets.find(f=>f.name.endsWith('.apk')&&f.browser_download_url.startsWith('https://github.com/atuannguyen189-it/tuangoogle89/releases/download/'));
-      if(!file)continue;
-      a.href=file.browser_download_url;a.textContent='Tải APK '+v.tag_name;
-      el.textContent='Mới nhất trên GitHub · '+v.tag_name+(v.prerelease?' · Thử nghiệm':'');return;
-    }
-    throw Error();
+    const v=await r.json();
+    if(!/^TuanGoogle-[0-9.]+\.apk$/.test(v.file))throw Error();
+    a.href='https://github.com/atuannguyen189-it/tuangoogle89/raw/refs/heads/main/downloads/'+v.file;
+    a.textContent='Tải APK '+v.version;
+    const installed=navigator.userAgent.match(/TuanGlass\/([0-9.]+)/)?.[1];
+    el.textContent=(installed===v.version?'Đang dùng bản mới nhất':'Bản mới nhất trên GitHub')+' · '+v.version+' · Android 10+';
   }catch{el.textContent='Chưa kiểm tra được. Bạn có thể xem các bản phát hành trên GitHub.'}
   finally{$('check').disabled=false}
 };
@@ -510,7 +523,6 @@ $('mode').onchange=()=>{SS('mode',$('mode').value);paintTheme()};
 $('theme').onclick=()=>{$('mode').value=document.documentElement.dataset.theme==='dark'?'light':'dark';$('mode').onchange()};
 pref.addEventListener('change',paintTheme);paintTheme();
 $('newChat').onclick=()=>{newChat();setQ('');$('q').focus()};
-const LOCAL=/gần|quanh|xung quanh|ở đâu|đang ở|vị trí|thời tiết|nhiệt độ|mưa|nắng|đường đi|chỉ đường|bao xa|bao lâu|địa chỉ|quán|nhà hàng|khách sạn|bệnh viện|nhà thuốc|hiệu thuốc|cây xăng|siêu thị|chợ|cửa hàng|taxi|xe buýt|giờ mở|near|nearby|around|weather|where am|directions?|closest|open now/i;
 /* ---------- Lịch sử ---------- */
 function showHist(){
   const l=$('hl');l.textContent='';
@@ -536,14 +548,15 @@ function showHist(){
   }
 }
 function openConv(c){
+  uploadId++;setQ("");
   stop();abort();
   cur=c;att=[];renderTray();note('');
-  stick=true;renderAll();$('hs').hidden=true;resumeWake();
+  stick=true;renderAll();$('hs').hidden=true;;
 }
-$('openHs').onclick=()=>{stop();if(dict&&dict.active())dict.stop();$('sr').value='';showHist();$('hs').hidden=false;};
-$('hback').onclick=()=>{$('hs').hidden=true;resumeWake()};
+$('openHs').onclick=()=>{stop();$('sr').value='';showHist();$('hs').hidden=false;};
+$('hback').onclick=()=>{$('hs').hidden=true;};
 $('sr').oninput=showHist;
-$('hnew').onclick=()=>{newChat();$('hs').hidden=true;resumeWake()};
+$('hnew').onclick=()=>{newChat();$('hs').hidden=true;};
 
 /* ---------- Dịch ---------- */
 let trCtl,seen='vi-VN';
@@ -567,8 +580,8 @@ async function translate(from){
     $('t'+to).value=p.body;tell(r.truncated?'Bản dịch bị cắt ngắn. Hãy chia nhỏ nội dung.':'Đã dịch.');
   }catch(e){if(c===trCtl&&(!e||e.code!=='cancelled'))tell('Chưa dịch được. Hãy thử lại.')}
 }
-$('openTr').onclick=()=>{stop();if(dict&&dict.active())dict.stop();tell('');$('tr').hidden=false};
-$('back').onclick=()=>{stop();$('tr').hidden=true;resumeWake()};
+$('openTr').onclick=()=>{stop();tell('');$('tr').hidden=false};
+$('back').onclick=()=>{stop();trCtl?.abort();trCtl=null;$('tr').hidden=true;};
 $('tr').onclick=e=>{
   const b=e.target.closest('button');if(!b)return;
   const d=b.dataset;
@@ -581,20 +594,109 @@ $('tr').onclick=e=>{
 addEventListener('resize',()=>toBottom(false));
 
 
-const SpeechInput=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(SpeechInput){
- const mic=$('mic'),recognizer=new SpeechInput();
- let active=false;
- mic.hidden=false;
- mic.onclick=()=>{
-   if(active){recognizer.stop();return}
-   stop();
-   recognizer.lang=$('lang').value==='auto'?'vi-VN':$('lang').value;
-   try{recognizer.start()}catch{note('Chưa thể bật micro. Hãy thử lại.')}
- };
- recognizer.onstart=()=>{active=true;mic.classList.add('live');note('Đang nghe…')};
- recognizer.onresult=e=>{setQ(($('q').value+' '+e.results[0][0].transcript).trim());note('');$('q').focus()};
- recognizer.onerror=()=>note('Chưa nhận được giọng nói. Hãy kiểm tra quyền micro hoặc nhập bằng bàn phím.');
- recognizer.onend=()=>{active=false;mic.classList.remove('live');if($('note').textContent==='Đang nghe…')note('')};
- document.addEventListener('click',e=>{if(active&&!mic.contains(e.target))recognizer.abort()},true);
+function sizeSettings(){
+ if(!modal.open)return;
+ const v=window.visualViewport;
+ modal.style.setProperty('--vh',(v?.height||innerHeight)+'px');
+ modal.style.top=((v?.offsetTop||0)+(v?.height||innerHeight)/2)+'px';
+ if(document.activeElement===$('key'))requestAnimationFrame(()=>$('key').scrollIntoView({block:'center'}));
 }
+window.visualViewport?.addEventListener('resize',sizeSettings);
+window.visualViewport?.addEventListener('scroll',sizeSettings);
+window.addEventListener('resize',sizeSettings);
+modal.addEventListener('close',()=>{$('key').value='';$('key').setCustomValidity('')});
+
+// Only a user gesture may start one recognition session.
+const SpeechInput=window.SpeechRecognition||window.webkitSpeechRecognition;
+const mic=$('mic'),direct=$('direct');
+direct.hidden=!android&&!SpeechInput;
+function canAskDirect(){
+ if(busy||procN||att.length||$('q').value.trim()){toast('Gửi hoặc xóa nội dung đang soạn trước khi hỏi trực tiếp.');return false}
+ if(!apiKey){settings();return false}
+ return true;
+}
+function askDirect(text){
+ if(!text.trim())return;
+ if(canAskDirect())ask(text.trim(),{direct:true});
+ else if(!$('q').value)setQ(text);
+}
+if(SpeechInput&&!navigator.userAgent.includes('TuanGlass/')){
+ let session=null;
+ mic.hidden=false;
+ function finish(r){
+   if(session!==r)return;
+   session=null;direct.classList.remove('live');mic.classList.remove('live');mic.setAttribute('aria-pressed','false');
+   if($('note').textContent==='Đang nghe…')note('');
+ }
+ function cancelMic(){
+   if(!session)return;
+   const r=session;finish(r);r.abort();
+ }
+ mic.onclick=direct.onclick=e=>{
+   if(session)return cancelMic();
+   if(!e.isTrusted||document.hidden||modal.open)return;
+   stop();
+   const quick=e.currentTarget===direct;
+   if(quick&&!canAskDirect())return;
+   const r=session=new SpeechInput();
+   r.lang=$('lang').value==='auto'?'vi-VN':$('lang').value;
+   r.continuous=false;r.interimResults=false;
+   r.onstart=()=>{if(session!==r){r.abort();return}(quick?direct:mic).classList.add('live');mic.setAttribute('aria-pressed','true');note('Đang nghe…')};
+   r.onresult=e=>{if(session!==r)return;const text=e.results[0][0].transcript;finish(r);r.stop();if(quick)askDirect(text);else setQ(($('q').value+' '+text).trim())};
+   r.onerror=()=>{if(session!==r)return;finish(r);note('Chưa nhận được giọng nói. Kiểm tra quyền micro hoặc nhập bằng bàn phím.')};
+   r.onend=()=>finish(r);
+   try{r.start()}catch{finish(r);note('Chưa thể bật micro. Hãy thử lại.')}
+ };
+ document.addEventListener('click',e=>{if(!mic.contains(e.target)&&!direct.contains(e.target))cancelMic()},true);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelMic()});
+ window.addEventListener('pagehide',cancelMic);
+ window.addEventListener('blur',cancelMic);
+ document.addEventListener('keydown',cancelMic);
+}
+
+// Short phrases can be topics, not just complete questions.
+function queryMode(q,hasFiles=false){
+ const choice=$('strategy').value;
+ if(choice==='answer')return '';
+ const t=plain(q);
+ if(choice==='auto'&&(hasFiles||/^[\d\s.,+*/()%^=×÷-]+$/.test(q)||/^(dich|sang tac|viet|soan|tom tat|phan tich anh|giai phuong trinh|ke chuyen|lam tho|sua chinh ta|translate|write|rewrite|summarize|compose)\b/.test(t)))return '';
+ const local=/\b(gan toi|gan day nhat|xung quanh|chi duong|duong di|dia chi|nha hang|quan ca phe|khach san|nha thuoc|benh vien|cay xang|near me|nearby|directions|closest|周辺|附近)\b/.test(t)||/附近|周辺|근처/.test(q);
+ if(local)return 'maps';
+ if(choice==='search')return 'search';
+ return /^(tai sao|giai thich|huong dan cach|day toi|hay giup toi|explain|why)\b/.test(t)&&!/\b(hom nay|hien nay|moi nhat|latest|today|gia|20\d\d)\b/.test(t)?'':'search';
+}
+$('google').onclick=()=>{
+ const q=$('q').value.trim();
+ if(!q){$('q').focus();return toast('Nhập từ khóa để tìm trên Google.')}
+ const link=document.createElement('a');
+ link.href='https://www.google.com/search?q='+encodeURIComponent(q);
+ link.target='_blank';link.rel='noopener noreferrer';link.click();
+};
+if(navigator.userAgent.includes('TuanGlass/')){
+ mic.hidden=false;
+ mic.onclick=e=>{if(e.isTrusted){stop();location.href='tuanglass://voice'}};
+ direct.onclick=e=>{if(e.isTrusted&&canAskDirect()){stop();location.href='tuanglass://ask'}};
+ window.tuanDictate=(text,quick)=>{if(quick)return askDirect(text);setQ(($('q').value+' '+text).trim());note('Kiểm tra nội dung trước khi gửi.')};
+ for(const b of document.querySelectorAll('[data-in=photo],[data-in=video]'))b.hidden=true;
+ window.tuanAction=action=>{
+   modal.close();$('hs').hidden=true;$('tr').hidden=true;$('lb').hidden=true;
+   if(action==='translate')return $('openTr').click();
+   if(action==='voice'){mic.focus();note('Chạm micro để bắt đầu nói.');return}
+   if(action==='photo'){$('lib').click();note('Chọn ảnh hoặc video bằng biểu tượng thư viện.');return}
+   $('q').focus();
+ };
+ window.tuanBack=()=>{
+   if(modal.open)modal.close();
+   else if(!$('lb').hidden)$('lb').click();
+   else if(!$('tr').hidden)$('back').click();
+   else if(!$('hs').hidden)$('hback').click();
+   else return false;
+   return true;
+ };
+}
+$('jumpUpdate').onclick=()=>{
+ $('key').blur();
+ if(!$('check').disabled)$('check').click();
+ $('options').scrollTop=$('options').scrollHeight;
+ $('check').focus({preventScroll:true});
+};

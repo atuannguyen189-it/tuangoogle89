@@ -3,8 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content, viewport-fit=cover">
 <title>Tuấn Google · Tuan Search</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="logo.svg">
 <meta name="description" content="Trợ lý tiếng Việt của Tuấn HUST. Hỏi đáp, phân tích hình ảnh và dịch hai chiều với Gemini.">
 <link rel="stylesheet" href="app.css">
@@ -59,17 +61,19 @@
     <select id="lang" class="sel" aria-label="Ngôn ngữ trả lời">
       <option value="auto">Tự động</option><option value="vi-VN">Tiếng Việt</option><option value="en-US">English</option><option value="zh-CN">中文</option><option value="ja-JP">日本語</option><option value="ko-KR">한국어</option><option value="th-TH">ไทย</option><option value="fr-FR">Français</option><option value="es-ES">Español</option><option value="de-DE">Deutsch</option><option value="ru-RU">Русский</option>
     </select>
+    <select id="strategy" class="sel" aria-label="Cách trả lời"><option value="auto">AI + Web</option><option value="search">Tra web</option><option value="answer">Giải đáp</option></select>
+    <button type="button" id="direct" aria-label="Hỏi đáp trực tiếp bằng giọng nói" hidden><svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M3 10v4m4-8v12m5-16v20m5-16v12m4-8v4"/></svg><span>Hỏi đáp</span></button>
     <button type="button" class="tg" id="ar" aria-label="Tự động đọc câu trả lời"><span data-ic="spk"></span></button>
   </div>
   <div id="note" role="status"></div>
   <form id="ask" class="comp">
     <div class="tray" id="tray" hidden></div>
-    <textarea id="q" rows="1" placeholder="Hỏi bất cứ điều gì…" aria-label="Câu hỏi" autocomplete="off"></textarea>
+    <textarea id="q" rows="1" placeholder="Nhập câu hỏi hoặc từ khóa…" aria-label="Câu hỏi" autocomplete="off"></textarea>
     <div class="tools">
       <button type="button" class="ib" data-in="lib" data-ic="lib" aria-label="Chọn ảnh từ thư viện"></button>
       <button type="button" class="ib" data-in="photo" data-ic="cam" aria-label="Chụp ảnh"></button>
       <button type="button" class="ib" data-in="video" data-ic="vid" aria-label="Quay video"></button>
-      <span class="sp"></span>
+      <span class="sp"></span><button type="button" class="ib" id="google" data-ic="web" aria-label="Tìm trên Google không cần khóa"></button>
       <button type="button" id="mic" aria-label="Nhập bằng giọng nói" hidden></button>
       <button id="send" aria-label="Gửi"></button>
     </div>
@@ -94,8 +98,8 @@
 </div>
 
 <dialog id="settings" aria-labelledby="settingsTitle">
-<form method="dialog"><button class="ib" aria-label="Đóng" data-ic="x"></button></form>
-<h2 id="settingsTitle">Cài đặt</h2>
+<div class="settingsTop"><form method="dialog"><button class="ib" aria-label="Đóng" data-ic="x"></button></form>
+<button type="button" id="jumpUpdate">Cập nhật ↓</button><h2 id="settingsTitle">Cài đặt</h2></div><section id="options">
 <label for="mode"><b>Giao diện </b></label><select id="mode"><option value="auto">Theo hệ thống</option><option value="light">Sáng</option><option value="dark">Tối</option></select><hr><form id="keys">
 <label for="key"><b>Khóa API Gemini</b></label>
 <p>Khóa chỉ giữ trong bộ nhớ đến khi tải lại hoặc đóng trang. Câu hỏi, nội dung trò chuyện liên quan và tệp bạn gửi sẽ được chuyển đến Google. Có thể phát sinh phí theo tài khoản.</p>
@@ -106,10 +110,10 @@
 <button id="clear" class="btn g">Xóa lịch sử</button>
 <hr><b>Tuan Search cho Android</b>
 <p id="release">Android 10 trở lên · Bản thử nghiệm</p>
-<p>APK V1.1.2 hiển thị phiên bản 1.3.0. Ứng dụng có thể gửi vị trí cùng câu hỏi nếu bạn cấp quyền.</p>
-<div class="actions"><a class="btn" id="download" href="https://github.com/atuannguyen189-it/tuangoogle89/releases/download/V1.1.2/app-debug.apk">Tải APK V1.1.2</a><button id="check" class="btn g">Kiểm tra cập nhật</button></div>
+<p>Cài bản 2.0 riêng với ứng dụng cũ. Nhấn giữ màn hình chính, mở Tiện ích và chọn Tuấn Google.</p>
+<div class="actions"><a class="btn" id="download" href="https://github.com/atuannguyen189-it/tuangoogle89/raw/refs/heads/main/downloads/TuanGoogle-2.0.apk">Tải APK 2.0</a><button id="check" class="btn g">Kiểm tra cập nhật</button></div>
 <p><a href="https://github.com/atuannguyen189-it/tuangoogle89#readme" target="_blank" rel="noopener">Hướng dẫn và mã nguồn ↗</a> · Tuấn HUST</p>
-</dialog>
+</section></dialog>
 
 <div id="lb" hidden></div>
 <div id="toast" role="status"></div>
