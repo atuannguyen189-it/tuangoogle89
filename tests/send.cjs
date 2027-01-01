@@ -16,14 +16,14 @@ const {chromium}=require('playwright'), assert=require('node:assert/strict');
  }
  await p.press('#q','Shift+Enter');assert((await p.inputValue('#q')).includes('\n'));
  for(const method of ['Enter','tap']){
-   const pop=p.waitForEvent('popup');
+   await p.fill('#q','15 + 5');
    if(method==='tap')await send.tap();else await p.press('#q','Enter');
-   const win=await pop;await win.waitForLoadState();assert.equal(new URL(win.url()).searchParams.get('q'),'Hôm nay trời thế nào?');await win.close();
+   await p.waitForFunction(()=>!busy);assert.match(await p.locator('#msgs .m.a').last().innerText(),/20/);
  }
  await p.setInputFiles('#lib','docs/icon-192.png');await p.waitForSelector('.att img');
  await p.fill('#q','Một câu hỏi dài '.repeat(30));
  await p.setViewportSize({width:320,height:245});await p.waitForTimeout(200);
- const box=await send.boundingBox();assert(box.y+box.height<=245);await send.tap();await p.waitForSelector('#key');
+ const box=await send.boundingBox();assert(box.y+box.height<=245);await send.tap();await p.waitForSelector('#attachAI');
  assert.deepEqual(errors,[]);console.log('OK Gửi visible and tappable, Enter, Shift+Enter, attachments and short screens')
  }finally{await b.close()}
 })();

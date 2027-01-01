@@ -8,17 +8,17 @@ Trợ lý tiếng Việt của Tuấn HUST cho Android và trình duyệt.
 
 ## Bắt đầu
 
-- **Tìm nhanh** bằng cách nhập từ khóa rồi bấm **Gửi**. Các lối tắt mở Google Maps, Gemini, Google Dịch và Google Hình ảnh. Không cần khóa API. Một số dịch vụ có thể yêu cầu đăng nhập Google.
+- **Gửi** hiển thị câu trả lời ngay trong chat. Chế độ cơ bản hỗ trợ tính toán, ngày giờ, thời tiết theo địa danh và tra cứu Wikipedia tiếng Việt. Nếu máy có sẵn mô hình tiếng Việt tương thích, ứng dụng có thể dùng mô hình đó. Chỉ nút quả địa cầu hoặc liên kết bạn chọn mới mở trang ngoài.
 - **Hỏi AI** trong ứng dụng bằng cách chọn ⚙ → Gemini trong ứng dụng và nhập khóa cá nhân từ [Google AI Studio](https://aistudio.google.com/apikey). Nhập câu hỏi, đính kèm hình ảnh hoặc video rồi nhấn **Gửi**. Nhấn Enter để gửi hoặc Shift + Enter để xuống dòng. Video được phân tích qua một số khung hình.
 - **Hỏi đáp** nhận một câu nói, gửi câu hỏi đến Gemini và đọc câu trả lời nếu thiết bị hỗ trợ. Nút micro chỉ nhập văn bản để bạn sửa trước khi gửi. Không có chế độ nghe liên tục.
-- **AI + Web** tự chọn cách tra cứu. **Tra web** yêu cầu công cụ tìm kiếm. **Giải đáp** trả lời không dùng công cụ tra cứu web của Gemini. Khi không có nguồn trả về, hãy kiểm chứng thông tin quan trọng.
+- Khi kết nối Gemini, **AI + Web** tự chọn cách tra cứu. **Tra web** yêu cầu công cụ tìm kiếm. **Giải đáp** trả lời không dùng công cụ tra cứu web của Gemini. Khi không có nguồn trả về, hãy kiểm chứng thông tin quan trọng.
 
 | Biểu tượng | Chức năng |
 | --- | --- |
 | Dấu cộng cạnh ô nhập | Máy ảnh, Hình ảnh, Quay video, Tệp đính kèm |
 | Đồng hồ | Tìm lịch sử cả khi gõ không dấu, mở lại hoặc xóa |
-| Dịch | Dịch hai chiều, đọc và sao chép |
-| Sóng âm | Hỏi đáp trực tiếp khi đã kết nối Gemini |
+| Dịch | Dịch tại chỗ với bộ dịch có sẵn trên máy hoặc Gemini |
+| Sóng âm | Hỏi đáp bằng giọng nói ngay trong chat |
 | Bánh răng | Đổi sáng tối, bật tắt lời chào, chọn ngôn ngữ, quản lý Gemini, lịch sử và cập nhật |
 
 <details><summary>Xem chế độ tối</summary>
@@ -55,7 +55,7 @@ c37ceaf03166703b08dfa29c922c9676e1e885a4e3efe1a287ecee13caa6d25b
 
 ## Dữ liệu
 
-Khóa Gemini chỉ giữ trong bộ nhớ cho phiên mở trang. Lịch sử chat lưu trên máy. Lưu từ khóa tìm kiếm mặc định tắt. Trên máy dùng chung, xóa lịch sử và quên khóa sau khi dùng. Câu hỏi, ngữ cảnh liên quan và ảnh đã gửi được chuyển đến Google. Tìm hình có thể gửi từ khóa đến Wikimedia Commons. Nhập giọng nói dùng dịch vụ của thiết bị hoặc trình duyệt. Chi phí và hạn mức tùy tài khoản Gemini.
+Tra cứu cơ bản gửi chủ đề đến Wikipedia và địa danh đến Open-Meteo. Khóa Gemini chỉ giữ trong bộ nhớ cho phiên mở trang. Lịch sử chat lưu trên máy. Lưu từ khóa tìm kiếm mặc định tắt. Trên máy dùng chung, xóa lịch sử và quên khóa sau khi dùng. Câu hỏi, ngữ cảnh liên quan và ảnh đã gửi được chuyển đến Google. Tìm hình có thể gửi từ khóa đến Wikimedia Commons. Nhập giọng nói dùng dịch vụ của thiết bị hoặc trình duyệt. Chi phí và hạn mức tùy tài khoản Gemini.
 
 ## Mã nguồn
 

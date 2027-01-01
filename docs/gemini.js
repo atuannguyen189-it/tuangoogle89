@@ -44,7 +44,7 @@ const getKey=()=>{if(!apiKey)throw {code:'not_granted'};return apiKey};
           headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
           body: JSON.stringify(body)
         }).catch(e => {
-          if (e.name !== 'AbortError') alert('Không kết nối được máy chủ: ' + e.message);
+
           throw { code: e.name === 'AbortError' ? 'cancelled' : 'upstream_error' };
         });
         if (res.status === 400) {
@@ -67,10 +67,7 @@ const getKey=()=>{if(!apiKey)throw {code:'not_granted'};return apiKey};
     }
     if (r.ok && mapsFail) sessionStorage.setItem('gmapsBad', String(Date.now()));
     if (!r.ok) {
-      const err = await r.json().catch(() => ({}));
-      
-      const msg = r.status === 429 ? 'Đã hết lượt miễn phí tạm thời, hãy thử lại sau ít phút.' : ((err.error && err.error.message) || 'không rõ');
-      alert('Lỗi API ' + r.status + ': ' + msg);
+
       throw { code: r.status === 429 ? 'rate_limited' : 'upstream_error' };
     }
     let text = '', truncated = false, buf = '';
@@ -117,7 +114,7 @@ const getKey=()=>{if(!apiKey)throw {code:'not_granted'};return apiKey};
       if (e.name === 'AbortError') throw { code: 'cancelled' };
       throw { code: 'upstream_error' };
     }
-    if (!text) { alert('Gemini không trả lời (có thể bị bộ lọc an toàn chặn). Hãy thử câu hỏi khác.'); throw { code: 'upstream_error' }; }
+    if (!text) { throw { code: 'upstream_error' }; }
     return { text, truncated, places, sources: [...sourceMap.values()], searchQueries, searchEntryPoint };
   };
   // Tạo ảnh (Gemini). Có thể cần bật thanh toán trên Google AI Studio nếu gói miễn phí không hỗ trợ.

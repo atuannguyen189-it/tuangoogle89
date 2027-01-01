@@ -285,3 +285,5 @@ body{height:min(100dvh,var(--view-height,100dvh))}
 .compact-input .comp{padding-block:5px}
 .compact-input #note{max-height:18px;overflow:auto}
 @media(max-width:360px){.tools #send{min-width:78px;padding:0 11px;margin-left:5px;gap:5px;font-size:15px}}
+
+#attachAI{display:block;margin:4px auto 8px;padding:6px 14px;border-radius:20px;color:var(--blue);background:var(--soft);font-size:14px;font-weight:600}

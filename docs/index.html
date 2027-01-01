@@ -48,7 +48,7 @@
     <div id="empty">
       <div class="orb" aria-hidden="true"><svg viewBox="0 0 80 80"><path fill="white" d="M36 9Q39 35 63 39Q39 42 36 69Q32 43 9 39Q32 35 36 9M59 6Q60 17 71 19Q60 21 59 32Q57 21 47 19Q57 17 59 6"/></svg></div>
 <h2 class="hello">Xin chào, mình là Tuấn</h2>
-<p>Bạn muốn khám phá điều gì hôm nay?</p>
+<p>Bạn muốn hỏi gì hôm nay?</p>
 <div class="chips" id="chips"></div>
 
 <div id="recent"></div>
@@ -57,10 +57,10 @@
   </div>
 </section>
 <footer class="dock">
-  <div id="note" role="status"></div>
+  <div id="note" role="status"></div><button type="button" id="attachAI" hidden>Kết nối Gemini để gửi tệp</button>
   <form id="ask" class="comp">
     <div class="tray" id="tray" hidden></div>
-    <textarea id="q" enterkeyhint="send" rows="1" placeholder="Tìm trên Google…" aria-label="Câu hỏi" autocomplete="off"></textarea>
+    <textarea id="q" enterkeyhint="send" rows="1" placeholder="Nhập câu hỏi…" aria-label="Câu hỏi" autocomplete="off"></textarea>
     <div class="tools">
       <div class="attachWrap">
         <button type="button" id="attach" class="ib" data-ic="plus" aria-label="Đính kèm" aria-expanded="false" aria-controls="attachList"></button>
@@ -102,18 +102,18 @@
 <button type="button" id="jumpUpdate">Cập nhật ↓</button><h2 id="settingsTitle">Cài đặt</h2></div><section id="options">
 <div class="pref"><label for="mode">Giao diện</label><select id="mode"><option value="auto">Theo hệ thống</option><option value="light">Sáng</option><option value="dark">Tối</option></select><button id="theme" class="nav" aria-label="Đổi giao diện"></button></div>
 <div class="pref"><label for="greeting">Chào khi mở</label><input id="greeting" type="checkbox"></div>
+<div class="pref"><label for="ar">Tự đọc trả lời</label><button type="button" class="tg" id="ar" aria-label="Tự động đọc câu trả lời"><span data-ic="spk"></span></button></div>
 <details id="aiOptions"><summary id="connect">Gemini trong ứng dụng</summary><div id="aiPrefs"><div class="pref"><label for="lang">Ngôn ngữ</label><select id="lang" class="sel" aria-label="Ngôn ngữ trả lời">
       <option value="auto">Tự động</option><option value="vi-VN">Tiếng Việt</option><option value="en-US">English</option><option value="zh-CN">中文</option><option value="ja-JP">日本語</option><option value="ko-KR">한국어</option><option value="th-TH">ไทย</option><option value="fr-FR">Français</option><option value="es-ES">Español</option><option value="de-DE">Deutsch</option><option value="ru-RU">Русский</option>
     </select></div>
 <div class="pref"><label for="strategy">Trả lời AI</label><select id="strategy" class="sel" aria-label="Cách trả lời"><option value="auto">AI + Web</option><option value="search">Tra web</option><option value="answer">Giải đáp</option></select></div>
-<div class="pref"><label for="ar">Tự đọc trả lời</label><button type="button" class="tg" id="ar" aria-label="Tự động đọc câu trả lời"><span data-ic="spk"></span></button></div>
 </div><form id="keys">
 <label for="key"><b>Khóa API Gemini</b></label>
 <p>Đây là mã cá nhân do Google cấp để dùng AI. Tìm Google không cần mã. Khóa chỉ giữ trong bộ nhớ đến khi tải lại hoặc đóng trang. Câu hỏi, nội dung trò chuyện liên quan và tệp bạn gửi sẽ được chuyển đến Google. Có thể phát sinh phí theo tài khoản.</p>
 <input id="key" type="password" minlength="20" required autocomplete="off" placeholder="Dán khóa của bạn">
 <div class="actions"><button class="btn">Dùng khóa</button><button type="button" class="btn g" id="forget">Quên khóa</button><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Lấy khóa ↗</a></div></form></details>
 <details id="dataPrefs"><summary>Dữ liệu trên máy</summary><div class="pref"><label for="rememberSearch">Lưu từ khóa tìm kiếm</label><input id="rememberSearch" type="checkbox"></div>
-<p>Khi dùng micro, trình duyệt có thể gửi âm thanh đến dịch vụ nhận dạng. Bản web lưu lịch sử trên máy và không yêu cầu GPS. Khi hỏi đường, hãy ghi rõ địa điểm.</p>
+<p>Tra cứu cơ bản gửi chủ đề đến Wikipedia hoặc địa danh đến Open-Meteo. Khi dùng micro, trình duyệt có thể gửi âm thanh đến dịch vụ nhận dạng. Bản web lưu lịch sử trên máy và không yêu cầu GPS. Khi hỏi đường, hãy ghi rõ địa điểm.</p>
 <button id="clear" class="btn g">Xóa lịch sử</button></details>
 <details id="updates"><summary>Android và widget</summary>
 <p id="release">Android 10 trở lên · Bản thử nghiệm</p>
@@ -125,4 +125,4 @@
 <div id="lb" hidden></div>
 <div id="toast" role="status"></div>
 
-<script src="gemini.js"></script><script src="app.js"></script></body></html>
+<script src="basic.js"></script><script src="gemini.js"></script><script src="app.js"></script></body></html>

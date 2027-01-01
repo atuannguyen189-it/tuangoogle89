@@ -15,7 +15,7 @@ await p.goto(process.argv[2]||'https://local.test/');
 const tap=s=>p.locator(s).tap();
 await p.evaluate(()=>tuanAction('voice'));assert.match(await p.innerText('#note'),/micro/);
 await p.evaluate(()=>tuanAction('translate'));assert(await p.isVisible('#tr'));await p.evaluate(()=>tuanBack());
-await p.evaluate(()=>tuanDictate('giá vàng & USD?'));let popup=ctx.waitForEvent('page');await tap('#send');let win=await popup;await win.waitForLoadState();assert.equal(new URL(win.url()).searchParams.get('q'),'giá vàng & USD?');await win.close();
+await p.evaluate(()=>tuanDictate('giá vàng & USD?'));let popup=ctx.waitForEvent('page');await tap('#google');let win=await popup;await win.waitForLoadState();assert.equal(new URL(win.url()).searchParams.get('q'),'giá vàng & USD?');await win.close();
 await tap('#openInfo');await tap('#jumpUpdate');await p.waitForFunction(()=>document.getElementById('release').textContent.includes('2.2'));await tap('#connect');await p.fill('#key','dummy-key-12345678901234');await tap('#keys button:first-child');
 const cases=[['giá vàng hôm nay','search'],['gia vang hom nay','search'],['chỉ đường Hà Nội','maps'],['nha thuoc gan toi','maps'],['trí tuệ nhân tạo','search'],['H2O','search'],['weather today','search'],['近くの天気','search'],['附近的餐馆','maps'],['soan email',''],['giải thích định luật Newton',''],['520 * 12',''],['tin tuc 2027','search']];
 for(const [q,m] of cases)assert.equal(await p.evaluate(t=>queryMode(t),q),m,q);

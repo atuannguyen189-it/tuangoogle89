@@ -26,7 +26,7 @@ try{
  await choose('files',[{name:'ghi chú.txt',mimeType:'text/plain',buffer:Buffer.from('xin chào 123')},{name:'Bao cao.pdf',mimeType:'application/pdf',buffer:Buffer.from('%PDF-1.5\n%%EOF')}]);
  await p.waitForSelector('.att.document:nth-child(3)');
  await tap('.att.document:nth-child(3) .x');assert.equal(await p.locator('.att').count(),2);
- await tap('#send');await p.waitForSelector('#key');assert.equal(body,undefined);
+ await tap('#send');assert(await p.isHidden('#settings'));await tap('#attachAI');await p.waitForSelector('#key');assert.equal(body,undefined);
  await p.fill('#key','dummy-key-12345678901234');await tap('#keys button:first-child');
  assert.equal(await p.inputValue('#q'),'Phân tích giúp tôi');assert.equal(await p.locator('.att').count(),2);
  await tap('#send');await p.waitForSelector('#msgs .acts');
