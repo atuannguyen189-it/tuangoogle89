@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tuấn Google · Tuan Search</title>
+<link rel="icon" href="logo.svg">
+<meta name="description" content="Trợ lý tiếng Việt của Tuấn HUST. Hỏi đáp, phân tích hình ảnh và dịch hai chiều với Gemini.">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="gbg" x1="0" y1="0" x2="108" y2="108" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#62B0FF"/><stop offset=".5" stop-color="#2F6BFF"/><stop offset="1" stop-color="#1B2FC9"/></linearGradient>
+<radialGradient id="gglow" cx="30" cy="20" r="70" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<linearGradient id="gring" x1="20" y1="20" x2="68" y2="68" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#9FC0FF"/></linearGradient>
+<radialGradient id="gglass" cx="38" cy="36" r="30" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#A8DCFF" stop-opacity=".95"/><stop offset=".55" stop-color="#3B72F5" stop-opacity=".9"/><stop offset="1" stop-color="#1E40C8" stop-opacity=".95"/></radialGradient>
+<linearGradient id="ghandle" x1="62" y1="62" x2="86" y2="86" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#8FB1F2"/></linearGradient>
+<linearGradient id="gstar" x1="71" y1="17" x2="89" y2="35" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#CFE3FF"/></linearGradient>
+<symbol id="lg" viewBox="0 0 108 108">
+<rect width="108" height="108" rx="26" fill="url(#gbg)"/><rect width="108" height="108" rx="26" fill="url(#gglow)"/>
+<g transform="translate(54 54) scale(.82) translate(-54 -54)"><g fill="none" stroke-linecap="round">
+<circle cx="46.5" cy="47.5" r="24" stroke="#0B1F7A" stroke-opacity=".3" stroke-width="8"/>
+<path d="M64.5 65.5L88.5 89.5" stroke="#0B1F7A" stroke-opacity=".3" stroke-width="11"/>
+<circle cx="44" cy="44" r="20" fill="url(#gglass)" stroke="none"/>
+<circle cx="44" cy="44" r="24" stroke="url(#gring)" stroke-width="8"/>
+<circle cx="44" cy="44" r="20" stroke="#1B3FD8" stroke-opacity=".35" stroke-width="1.5"/>
+<path d="M62 62L86 86" stroke="url(#ghandle)" stroke-width="11"/>
+<path d="M31.5 35A15 15 0 0 1 40 29.5" stroke="#fff" stroke-opacity=".6" stroke-width="3"/>
+<path d="M36.5 38.5h17M45 38.5v17" stroke="#0B1F7A" stroke-opacity=".3" stroke-width="5.5"/>
+<path d="M35.5 37h17M44 37v17" stroke="#fff" stroke-width="5.5"/></g>
+<path d="M80 17L82.6 23.4L89 26L82.6 28.6L80 35L77.4 28.6L71 26L77.4 23.4Z" fill="url(#gstar)"/></g>
+</symbol></defs></svg>
+<header class="top">
+<h1><img class="logo" src="logo.svg" alt=""><span>Tuấn Google</span></h1>
+<button id="newChat" aria-label="Cuộc trò chuyện mới" class="newb"><span data-ic="plus"></span></button>
+<button id="openHs" aria-label="Lịch sử trò chuyện" class="nav"><span data-ic="clock"></span><span>Lịch sử</span></button>
+<button id="openTr" aria-label="Dịch hai chiều" class="nav"><span data-ic="tr"></span><span>Dịch</span></button>
+<button id="theme" class="nav" aria-label="Đổi giao diện"></button><button id="openInfo" class="nav" aria-label="Cài đặt và tải Android"><span data-ic="info"></span><span>Cài đặt</span></button>
+</header>
+<div class="sky" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+
+<section class="chat">
+  <div id="out" aria-live="polite">
+    <div id="empty">
+      <div class="orb" aria-hidden="true"><svg viewBox="0 0 80 80"><path fill="white" d="M36 9Q39 35 63 39Q39 42 36 69Q32 43 9 39Q32 35 36 9M59 6Q60 17 71 19Q60 21 59 32Q57 21 47 19Q57 17 59 6"/></svg></div>
+<h2 class="hello">Xin chào, mình là Tuấn</h2>
+<p>Bạn muốn khám phá điều gì hôm nay?</p>
+<div class="chips" id="chips"></div>
+<button id="connect">Kết nối Gemini</button>
+<div id="recent"></div>
+</div>
+<div id="msgs"></div>
+  </div>
+</section>
+<footer class="dock">
+  <div class="bar">
+    <select id="lang" class="sel" aria-label="Ngôn ngữ trả lời">
+      <option value="auto">Tự động</option><option value="vi-VN">Tiếng Việt</option><option value="en-US">English</option><option value="zh-CN">中文</option><option value="ja-JP">日本語</option><option value="ko-KR">한국어</option><option value="th-TH">ไทย</option><option value="fr-FR">Français</option><option value="es-ES">Español</option><option value="de-DE">Deutsch</option><option value="ru-RU">Русский</option>
+    </select>
+    <button type="button" class="tg" id="ar" aria-label="Tự động đọc câu trả lời"><span data-ic="spk"></span></button>
+  </div>
+  <div id="note" role="status"></div>
+  <form id="ask" class="comp">
+    <div class="tray" id="tray" hidden></div>
+    <textarea id="q" rows="1" placeholder="Hỏi bất cứ điều gì…" aria-label="Câu hỏi" autocomplete="off"></textarea>
+    <div class="tools">
+      <button type="button" class="ib" data-in="lib" data-ic="lib" aria-label="Chọn ảnh từ thư viện"></button>
+      <button type="button" class="ib" data-in="photo" data-ic="cam" aria-label="Chụp ảnh"></button>
+      <button type="button" class="ib" data-in="video" data-ic="vid" aria-label="Quay video"></button>
+      <span class="sp"></span>
+      <button type="button" id="mic" aria-label="Nhập bằng giọng nói" hidden></button>
+      <button id="send" aria-label="Gửi"></button>
+    </div>
+  </form>
+  <input type="file" id="photo" accept="image/*" capture="environment" hidden>
+  <input type="file" id="video" accept="video/*" capture="environment" hidden>
+  <input type="file" id="lib" accept="image/*,video/*" multiple hidden>
+</footer>
+
+<div id="tr" class="ov" hidden>
+  <div class="oh"><button type="button" class="ib" id="back" data-ic="back" aria-label="Quay lại"></button><b>Dịch hai chiều</b></div>
+  <div class="pane"><select id="la" aria-label="Ngôn ngữ bên trên"></select><textarea id="ta" placeholder="Nhập nội dung…" aria-label="Nội dung bên trên"></textarea><div class="row"><button type="button" class="btn" data-go="a">Dịch xuống ↓</button><button type="button" class="btn g" data-say="a">Đọc</button><button type="button" class="btn g" data-cp="a">Sao chép</button></div></div>
+  <div class="pane"><select id="lb2" aria-label="Ngôn ngữ bên dưới"></select><textarea id="tb" placeholder="Nhập nội dung…" aria-label="Nội dung bên dưới"></textarea><div class="row"><button type="button" class="btn" data-go="b">Dịch lên ↑</button><button type="button" class="btn g" data-say="b">Đọc</button><button type="button" class="btn g" data-cp="b">Sao chép</button></div></div>
+  <div id="tn" role="status"></div>
+</div>
+
+<div id="hs" class="ov" hidden>
+  <div class="oh"><button type="button" class="ib" id="hback" data-ic="back" aria-label="Quay lại"></button><b>Cuộc trò chuyện</b><button type="button" class="ib" id="hnew" data-ic="edit" aria-label="Cuộc trò chuyện mới"></button></div>
+  <small class="hint">Lịch sử lưu trên trình duyệt này.</small>
+  <input class="sr" id="sr" placeholder="Tìm trong các cuộc trò chuyện…" aria-label="Tìm kiếm" autocomplete="off">
+  <div id="hl"></div>
+</div>
+
+<dialog id="settings" aria-labelledby="settingsTitle">
+<form method="dialog"><button class="ib" aria-label="Đóng" data-ic="x"></button></form>
+<h2 id="settingsTitle">Cài đặt</h2>
+<label for="mode"><b>Giao diện </b></label><select id="mode"><option value="auto">Theo hệ thống</option><option value="light">Sáng</option><option value="dark">Tối</option></select><hr><form id="keys">
+<label for="key"><b>Khóa API Gemini</b></label>
+<p>Khóa chỉ giữ trong bộ nhớ đến khi tải lại hoặc đóng trang. Câu hỏi, nội dung trò chuyện liên quan và tệp bạn gửi sẽ được chuyển đến Google. Có thể phát sinh phí theo tài khoản.</p>
+<input id="key" type="password" minlength="20" required autocomplete="off" placeholder="Dán khóa của bạn">
+<div class="actions"><button class="btn">Dùng khóa</button><button type="button" class="btn g" id="forget">Quên khóa</button><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Lấy khóa ↗</a></div></form>
+<hr><b>Dữ liệu trên trình duyệt</b>
+<p>Khi dùng micro, trình duyệt có thể gửi âm thanh đến dịch vụ nhận dạng. Bản web lưu lịch sử trên máy và không yêu cầu GPS. Khi hỏi đường, hãy ghi rõ địa điểm.</p>
+<button id="clear" class="btn g">Xóa lịch sử</button>
+<hr><b>Tuan Search cho Android</b>
+<p id="release">Android 10 trở lên · Bản thử nghiệm</p>
+<p>APK V1.1.2 hiển thị phiên bản 1.3.0. Ứng dụng có thể gửi vị trí cùng câu hỏi nếu bạn cấp quyền.</p>
+<div class="actions"><a class="btn" id="download" href="https://github.com/atuannguyen189-it/tuangoogle89/releases/download/V1.1.2/app-debug.apk">Tải APK V1.1.2</a><button id="check" class="btn g">Kiểm tra cập nhật</button></div>
+<p><a href="https://github.com/atuannguyen189-it/tuangoogle89#readme" target="_blank" rel="noopener">Hướng dẫn và mã nguồn ↗</a> · Tuấn HUST</p>
+</dialog>
+
+<div id="lb" hidden></div>
+<div id="toast" role="status"></div>
+
+<script src="gemini.js"></script><script src="app.js"></script></body></html>

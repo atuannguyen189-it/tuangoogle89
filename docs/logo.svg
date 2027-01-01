@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108">
+<defs>
+<linearGradient id="gbg" x1="0" y1="0" x2="108" y2="108" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#62B0FF"/><stop offset=".5" stop-color="#2F6BFF"/><stop offset="1" stop-color="#1B2FC9"/></linearGradient>
+<radialGradient id="gglow" cx="30" cy="20" r="70" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<linearGradient id="gring" x1="20" y1="20" x2="68" y2="68" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#9FC0FF"/></linearGradient>
+<radialGradient id="gglass" cx="38" cy="36" r="30" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#A8DCFF" stop-opacity=".95"/><stop offset=".55" stop-color="#3B72F5" stop-opacity=".9"/><stop offset="1" stop-color="#1E40C8" stop-opacity=".95"/></radialGradient>
+<linearGradient id="ghandle" x1="62" y1="62" x2="86" y2="86" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#8FB1F2"/></linearGradient>
+<linearGradient id="gstar" x1="71" y1="17" x2="89" y2="35" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#CFE3FF"/></linearGradient>
+</defs><rect width="108" height="108" rx="26" fill="url(#gbg)"/><rect width="108" height="108" rx="26" fill="url(#gglow)"/>
+<g transform="translate(54 54) scale(.82) translate(-54 -54)"><g fill="none" stroke-linecap="round">
+<circle cx="46.5" cy="47.5" r="24" stroke="#0B1F7A" stroke-opacity=".3" stroke-width="8"/>
+<path d="M64.5 65.5L88.5 89.5" stroke="#0B1F7A" stroke-opacity=".3" stroke-width="11"/>
+<circle cx="44" cy="44" r="20" fill="url(#gglass)" stroke="none"/>
+<circle cx="44" cy="44" r="24" stroke="url(#gring)" stroke-width="8"/>
+<circle cx="44" cy="44" r="20" stroke="#1B3FD8" stroke-opacity=".35" stroke-width="1.5"/>
+<path d="M62 62L86 86" stroke="url(#ghandle)" stroke-width="11"/>
+<path d="M31.5 35A15 15 0 0 1 40 29.5" stroke="#fff" stroke-opacity=".6" stroke-width="3"/>
+<path d="M36.5 38.5h17M45 38.5v17" stroke="#0B1F7A" stroke-opacity=".3" stroke-width="5.5"/>
+<path d="M35.5 37h17M44 37v17" stroke="#fff" stroke-width="5.5"/></g>
+<path d="M80 17L82.6 23.4L89 26L82.6 28.6L80 35L77.4 28.6L71 26L77.4 23.4Z" fill="url(#gstar)"/></g>
+</svg>
