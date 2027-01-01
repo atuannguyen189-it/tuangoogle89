@@ -35,7 +35,7 @@
 </symbol></defs></svg>
 <header class="top">
 <h1><img class="logo" src="logo.svg" alt=""><span>Tuấn Google</span></h1>
-<button id="newChat" aria-label="Cuộc trò chuyện mới" class="newb"><span data-ic="plus"></span></button>
+<button id="newChat" aria-label="Cuộc trò chuyện mới" class="newb"><span data-ic="newc"></span></button>
 <button id="openHs" aria-label="Lịch sử trò chuyện" class="nav"><span data-ic="clock"></span><span>Lịch sử</span></button>
 <button id="openTr" aria-label="Dịch hai chiều" class="nav"><span data-ic="tr"></span><span>Dịch</span></button>
 <button id="openInfo" title="Cài đặt" class="nav" aria-label="Cài đặt và tải Android"><span data-ic="gear"></span><span>Cài đặt</span></button>
@@ -62,9 +62,15 @@
     <div class="tray" id="tray" hidden></div>
     <textarea id="q" rows="1" placeholder="Tìm trên Google…" aria-label="Câu hỏi" autocomplete="off"></textarea>
     <div class="tools">
-      <button type="button" class="ib" data-in="lib" data-ic="lib" aria-label="Chọn ảnh từ thư viện"></button>
-      <button type="button" class="ib" data-in="photo" data-ic="cam" aria-label="Chụp ảnh"></button>
-      <button type="button" class="ib" data-in="video" data-ic="vid" aria-label="Quay video"></button>
+      <div class="attachWrap">
+        <button type="button" id="attach" class="ib" data-ic="plus" aria-label="Đính kèm" aria-expanded="false" aria-controls="attachList"></button>
+        <div id="attachList" role="group" aria-label="Chọn nội dung đính kèm" hidden>
+          <button type="button" data-in="photo"><span data-ic="cam"></span>Máy ảnh</button>
+          <button type="button" data-in="lib"><span data-ic="lib"></span>Hình ảnh</button>
+          <button type="button" data-in="video"><span data-ic="vid"></span>Quay video</button>
+          <button type="button" data-in="files"><span data-ic="file"></span>Tệp đính kèm</button>
+        </div>
+      </div>
       <span class="sp"></span><button type="button" class="ib" id="google" data-ic="web" aria-label="Tìm trên Google không cần khóa"></button>
       <button type="button" id="mic" aria-label="Nhập bằng giọng nói" hidden></button>
       <button type="button" id="direct" class="ib" aria-label="Hỏi đáp trực tiếp bằng giọng nói" hidden><svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M3 10v4m4-8v12m5-16v20m5-16v12m4-8v4"/></svg></button>
@@ -74,6 +80,7 @@
   <input type="file" id="photo" accept="image/*" capture="environment" hidden>
   <input type="file" id="video" accept="video/*" capture="environment" hidden>
   <input type="file" id="lib" accept="image/*,video/*" multiple hidden>
+  <input type="file" id="files" accept="application/pdf,text/plain,text/csv,text/markdown,application/json,.txt,.csv,.md,.json,.pdf" multiple hidden>
 </footer>
 
 <div id="tr" class="ov" hidden>
@@ -110,8 +117,8 @@
 <button id="clear" class="btn g">Xóa lịch sử</button></details>
 <details id="updates"><summary>Android và widget</summary>
 <p id="release">Android 10 trở lên · Bản thử nghiệm</p>
-<p>Cài bản 2.0 riêng với ứng dụng cũ. Nhấn giữ màn hình chính, mở Tiện ích và chọn Tuấn Google.</p>
-<div class="actions"><a class="btn" id="download" href="https://github.com/atuannguyen189-it/tuangoogle89/raw/refs/heads/main/downloads/TuanGoogle-2.0.apk">Tải APK 2.0</a><button id="check" class="btn g">Kiểm tra cập nhật</button></div>
+<p>Bản 2.1 cập nhật trực tiếp từ 2.0. Nhấn giữ màn hình chính, mở Tiện ích và chọn Tuấn Google.</p>
+<div class="actions"><a class="btn" id="download" href="https://github.com/atuannguyen189-it/tuangoogle89/raw/refs/heads/main/downloads/TuanGoogle-2.1.apk">Tải APK 2.1</a><button id="check" class="btn g">Kiểm tra cập nhật</button></div>
 <p><a href="https://github.com/atuannguyen189-it/tuangoogle89#readme" target="_blank" rel="noopener">Hướng dẫn và mã nguồn ↗</a> · Tuấn HUST</p>
 </details></section></dialog>
 

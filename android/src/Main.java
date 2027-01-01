@@ -3,6 +3,7 @@ package vn.tuan.glass;
 import android.app.*;
 import android.content.*;
 import android.net.Uri;
+import android.provider.MediaStore;
 import android.os.Bundle;
 import android.speech.RecognizerIntent;
 import android.speech.tts.TextToSpeech;
@@ -17,6 +18,7 @@ public class Main extends Activity {
     private static final String HOME="https://atuannguyen189-it.github.io/tuangoogle89/";
     private WebView page;
     private ValueCallback<Uri[]> picker;
+    private Uri capture;
     private String pending;
     private boolean ready, canSpeak;
     private TextToSpeech voice;
@@ -34,13 +36,36 @@ public class Main extends Activity {
         prefs.setAllowContentAccess(false);
         prefs.setGeolocationEnabled(false);
         prefs.setCacheMode(WebSettings.LOAD_NO_CACHE);
-        prefs.setUserAgentString(prefs.getUserAgentString()+" TuanGlass/2.0");
+        prefs.setUserAgentString(prefs.getUserAgentString()+" TuanGlass/2.1");
         page.setWebChromeClient(new WebChromeClient(){
             @Override public boolean onShowFileChooser(WebView w,ValueCallback<Uri[]> c,FileChooserParams p){
                 if(!trusted() || picker!=null)return false;
                 picker=c;
                 Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*");
-                i.putExtra(Intent.EXTRA_MIME_TYPES,new String[]{"image/*","video/*"});
+                String accept=String.join(",",p.getAcceptTypes()).toLowerCase(Locale.ROOT);
+                if(p.isCaptureEnabled()&&(accept.contains("image")||accept.contains("video"))){
+                    boolean video=accept.contains("video");
+                    try {
+                        capture=Capture.create(Main.this,video);
+                        Intent camera=new Intent(video?MediaStore.ACTION_VIDEO_CAPTURE:MediaStore.ACTION_IMAGE_CAPTURE);
+                        camera.putExtra(MediaStore.EXTRA_OUTPUT,capture);
+                        camera.setClipData(ClipData.newRawUri("output",capture));
+                        camera.addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION|Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                        startActivityForResult(camera,13);
+                    } catch(ActivityNotFoundException|SecurityException|IllegalStateException ex){
+                        capture=null;picker=null;c.onReceiveValue(null);message("Không mở được máy ảnh. Hãy chọn từ thư viện.");
+                    }
+                    return true;
+                }
+                if(accept.contains("pdf")||accept.contains("text/")){
+                    i.putExtra(Intent.EXTRA_MIME_TYPES,new String[]{"application/pdf","text/plain","text/csv","text/markdown","application/json","application/vnd.ms-excel"});
+                }else if(accept.contains("video")&&!accept.contains("image")){
+                    i.setType("video/*");
+                }else if(accept.contains("image")&&!accept.contains("video")){
+                    i.setType("image/*");
+                }else{
+                    i.putExtra(Intent.EXTRA_MIME_TYPES,new String[]{"image/*","video/*"});
+                }
                 i.putExtra(Intent.EXTRA_ALLOW_MULTIPLE,p.getMode()==FileChooserParams.MODE_OPEN_MULTIPLE);
                 try{startActivityForResult(i,10);}catch(ActivityNotFoundException e){picker=null;c.onReceiveValue(null);}
                 return true;
@@ -125,6 +150,23 @@ public class Main extends Activity {
     }
     @Override protected void onActivityResult(int req,int result,Intent data){
         super.onActivityResult(req,result,data);
+        if(req==13&&picker!=null&&capture!=null){
+            Uri out=capture;
+            capture=null;
+            revokeUriPermission(out,Intent.FLAG_GRANT_READ_URI_PERMISSION|Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
+            java.io.File file=Capture.resolve(this,out);
+            Uri resultUri=null;
+            if(result==RESULT_OK){
+                if(file.length()>0)resultUri=out;
+                else if(data!=null&&data.getData()!=null&&"content".equals(data.getData().getScheme())
+                    &&!out.getAuthority().equals(data.getData().getAuthority())
+                    &&checkCallingOrSelfUriPermission(data.getData(),Intent.FLAG_GRANT_READ_URI_PERMISSION)==android.content.pm.PackageManager.PERMISSION_GRANTED)
+                    resultUri=data.getData();
+                if(resultUri==null)message("Máy ảnh chưa trả về tệp.");
+            }
+            if(resultUri==null)file.delete();
+            picker.onReceiveValue(resultUri==null?null:new Uri[]{resultUri});picker=null;
+        }
         if(req==10&&picker!=null){
             Uri[] files=null;
             if(result==RESULT_OK&&data!=null){

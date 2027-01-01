@@ -1,8 +1,8 @@
-# Tuấn Google 2.0
+# Tuấn Google 2.1
 
 Trợ lý tiếng Việt của Tuấn HUST cho Android và trình duyệt.
 
-**[Mở bản web](https://atuannguyen189-it.github.io/tuangoogle89/)** · **[Tải APK 2.0 thử nghiệm](https://github.com/atuannguyen189-it/tuangoogle89/raw/refs/heads/main/downloads/TuanGoogle-2.0.apk)**
+**[Mở bản web](https://atuannguyen189-it.github.io/tuangoogle89/)** · **[Tải APK 2.1 thử nghiệm](https://github.com/atuannguyen189-it/tuangoogle89/raw/refs/heads/main/downloads/TuanGoogle-2.1.apk)**
 
 [![Tuấn Google trên máy tính](preview/light.png)](https://atuannguyen189-it.github.io/tuangoogle89/)
 
@@ -15,7 +15,7 @@ Trợ lý tiếng Việt của Tuấn HUST cho Android và trình duyệt.
 
 | Biểu tượng | Chức năng |
 | --- | --- |
-| Dấu cộng | Trò chuyện mới |
+| Dấu cộng cạnh ô nhập | Máy ảnh, Hình ảnh, Quay video, Tệp đính kèm |
 | Đồng hồ | Tìm lịch sử cả khi gõ không dấu, mở lại hoặc xóa |
 | Dịch | Dịch hai chiều, đọc và sao chép |
 | Sóng âm | Hỏi đáp trực tiếp khi đã kết nối Gemini |
@@ -27,20 +27,30 @@ Trợ lý tiếng Việt của Tuấn HUST cho Android và trình duyệt.
 
 Mỗi lần mở mới, ứng dụng chào bằng giọng nói nếu máy có giọng tiếng Việt và cho phép phát âm thanh. Quay lại đóng lần lượt mục con, cửa sổ và cuộc trò chuyện. Ở trang chính Android, bấm hai lần trong hai giây để thoát.
 
+## Đính kèm
+
+Nhấn **+** bên trái ô nhập để chụp ảnh, chọn ảnh hoặc video có sẵn, quay video hoặc chọn tệp PDF, TXT, CSV, MD và JSON. Nhấn × trên từng tệp để gỡ. Có thể chọn tệp trước khi kết nối Gemini. Muốn gửi tệp cho AI, hãy kết nối Gemini rồi nhấn gửi. Tệp đính kèm không được gửi đến Google Tìm kiếm.
+
+Tối đa 5 tệp, 10 MB sau xử lý và 8 phần nội dung, gồm cả khung hình video. Mỗi PDF tối đa 8 MB, mỗi tệp văn bản tối đa 512 KB. Android dùng ứng dụng camera của thiết bị để chụp và quay.
+
+<img src="preview/attachments.png" width="300" alt="Bốn lựa chọn trong menu đính kèm">
+
 ## Android và widget
 
-1. Cài APK 2.0 trên Android 10 trở lên rồi mở **Tuấn Google**. Bản thử nghiệm có mã gói `vn.tuan.glass`, cần Internet để tải giao diện. Tệp được ký bằng chứng chỉ debug.
+Bản 2.1 cài đè lên bản 2.0. Hãy cập nhật APK để sử dụng camera và bộ chọn tài liệu mới.
+
+1. Cài APK 2.1 trên Android 10 trở lên rồi mở **Tuấn Google**. Bản thử nghiệm có mã gói `vn.tuan.glass`, cần Internet để tải giao diện. Tệp được ký bằng chứng chỉ debug.
 2. Nhấn giữ khoảng trống trên màn hình chính, chọn **Tiện ích → Tuấn Google** và kéo widget ra ngoài. Bốn biểu tượng mở trò chuyện, chuẩn bị nhập giọng nói, chọn ảnh và dịch. Nhấn micro trong ứng dụng để bắt đầu nói.
 3. Vào **⚙ → Cập nhật ↓** để kiểm tra phiên bản APK. Android cần bạn xác nhận cài đặt. Giao diện web tự cập nhật khi mở lại từ đầu sau khi GitHub Pages triển khai.
 
-Bản 2.0 cài song song với **Tuan Search** cũ vì khác chứng chỉ ký. Lịch sử và khóa cũ không tự chuyển sang. Nếu bản cũ vẫn tự nghe, hãy tắt “Hello Tuấn” trong ứng dụng cũ hoặc thu hồi quyền micro của ứng dụng đó trong Cài đặt Android.
+Bản 2.1 cài song song với **Tuan Search** cũ vì khác chứng chỉ ký. Lịch sử và khóa cũ không tự chuyển sang. Nếu bản cũ vẫn tự nghe, hãy tắt “Hello Tuấn” trong ứng dụng cũ hoặc thu hồi quyền micro của ứng dụng đó trong Cài đặt Android.
 
 Tệp `app-debug.apk` ở thư mục gốc là bản 1.1.0. [V1.1.2](https://github.com/atuannguyen189-it/tuangoogle89/releases/tag/V1.1.2) hiển thị 1.3.0 trên điện thoại. Đây là hai bản cũ.
 
-SHA-256 của APK 2.0
+SHA-256 của APK 2.1
 
 ```text
-1211e858738def8bdc75c82434c010bb0cbebf397ed2bc2fdfc1594f912a3088
+c560b61a3ad71a73fec055c496f63994d6d36541944de6a6e78c77f7ee9d786a
 ```
 
 ## Dữ liệu
