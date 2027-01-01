@@ -239,3 +239,20 @@ select option{background:var(--bg);color:var(--ink)}
 #jumpUpdate{float:right;color:var(--blue);margin:0 8px;font-size:14px;font-weight:600;border-radius:18px;background:var(--soft);padding:7px 12px}
 @media(max-width:430px){#direct{padding:0 9px;font-size:13px;gap:4px}#lang,#strategy{width:26%;padding:0 3px;flex:1}}
 @media(max-width:355px){#direct .i{display:none}#direct{padding:0 7px}#lang,#strategy{font-size:11px}#jumpUpdate{margin:0 4px}}
+#options .pref{display:flex;align-items:center;gap:6px;min-height:50px;border-bottom:1px solid var(--line)}
+.pref label{margin-right:auto;font-size:15px}
+#options .sel,#options #mode{font-size:14px;max-width:53%;width:auto;flex:none;padding:6px 9px}
+#options #ar{width:auto;gap:5px;padding:0 12px}
+#greeting{width:22px;height:22px;accent-color:var(--blue)}
+#options summary,#options #connect{cursor:pointer;padding:14px 0;margin:0;background:transparent;font-size:15px;color:var(--ink);font-weight:600}
+#options details{border-bottom:1px solid var(--line)}
+#options details[open]{padding-bottom:12px}
+#options #aiPrefs{margin-bottom:14px}
+a.chip{color:var(--ink);text-decoration:none}
+a.chip:hover{background:var(--soft)}
+.tools #direct,.tools #mic{width:40px;height:40px;margin:0 4px 0 0;padding:0}
+.tools #direct .i{display:block;width:21px;height:21px}
+.tools #direct[hidden],.tools #mic[hidden]{display:none}
+#hl .hi button.t{text-align:left;overflow-wrap:anywhere}
+@media(max-width:390px){.tools #direct,.tools #mic,.tools .ib{width:33px;height:33px;margin-right:0}.chip{font-size:13px;gap:6px}.chip .i:last-child{display:none}}
+@media(max-width:355px){.tools #direct,.tools #mic,.tools .ib{width:31px;height:31px}.pref label{font-size:14px}#options #mode{max-width:47%}}

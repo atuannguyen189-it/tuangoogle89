@@ -8,8 +8,8 @@ Trợ lý tiếng Việt của Tuấn HUST cho Android và trình duyệt.
 
 ## Bắt đầu
 
-- **Tìm nhanh** bằng cách nhập từ khóa rồi bấm biểu tượng quả địa cầu để mở Google. Không cần khóa API.
-- **Hỏi AI** bằng cách chọn Kết nối Gemini và nhập khóa cá nhân từ [Google AI Studio](https://aistudio.google.com/apikey). Nhập câu hỏi, đính kèm hình ảnh hoặc video rồi nhấn nút gửi. Video được phân tích qua một số khung hình.
+- **Tìm nhanh** bằng cách nhập từ khóa rồi bấm quả địa cầu. Các lối tắt mở Google Maps, Gemini, Google Dịch và Google Hình ảnh. Không cần khóa API. Một số dịch vụ có thể yêu cầu đăng nhập Google.
+- **Hỏi AI** trong ứng dụng bằng cách chọn ⚙ → Gemini trong ứng dụng và nhập khóa cá nhân từ [Google AI Studio](https://aistudio.google.com/apikey). Nhập câu hỏi, đính kèm hình ảnh hoặc video rồi nhấn nút gửi. Video được phân tích qua một số khung hình.
 - **Hỏi đáp** nhận một câu nói, gửi câu hỏi đến Gemini và đọc câu trả lời nếu thiết bị hỗ trợ. Nút micro chỉ nhập văn bản để bạn sửa trước khi gửi. Không có chế độ nghe liên tục.
 - **AI + Web** tự chọn cách tra cứu. **Tra web** yêu cầu công cụ tìm kiếm. **Giải đáp** trả lời không dùng công cụ tra cứu web của Gemini. Khi không có nguồn trả về, hãy kiểm chứng thông tin quan trọng.
 
@@ -18,18 +18,20 @@ Trợ lý tiếng Việt của Tuấn HUST cho Android và trình duyệt.
 | Dấu cộng | Trò chuyện mới |
 | Đồng hồ | Tìm lịch sử cả khi gõ không dấu, mở lại hoặc xóa |
 | Dịch | Dịch hai chiều, đọc và sao chép |
-| Mặt trăng hoặc mặt trời | Đổi sáng và tối |
-| Chữ i | Cập nhật, chọn giao diện theo hệ thống, quản lý khóa và lịch sử |
+| Sóng âm | Hỏi đáp trực tiếp khi đã kết nối Gemini |
+| Bánh răng | Đổi sáng tối, bật tắt lời chào, chọn ngôn ngữ, quản lý Gemini, lịch sử và cập nhật |
 
 <details><summary>Xem chế độ tối</summary>
 <img src="preview/dark.png" width="320" alt="Giao diện tối trên điện thoại">
 </details>
 
+Mỗi lần mở mới, ứng dụng chào bằng giọng nói nếu máy có giọng tiếng Việt và cho phép phát âm thanh. Quay lại đóng lần lượt mục con, cửa sổ và cuộc trò chuyện. Ở trang chính Android, bấm hai lần trong hai giây để thoát.
+
 ## Android và widget
 
 1. Cài APK 2.0 trên Android 10 trở lên rồi mở **Tuấn Google**. Bản thử nghiệm có mã gói `vn.tuan.glass`, cần Internet để tải giao diện. Tệp được ký bằng chứng chỉ debug.
 2. Nhấn giữ khoảng trống trên màn hình chính, chọn **Tiện ích → Tuấn Google** và kéo widget ra ngoài. Bốn biểu tượng mở trò chuyện, chuẩn bị nhập giọng nói, chọn ảnh và dịch. Nhấn micro trong ứng dụng để bắt đầu nói.
-3. Vào **ⓘ → Cập nhật ↓** để kiểm tra phiên bản APK. Android cần bạn xác nhận cài đặt. Giao diện web tự cập nhật khi mở lại từ đầu sau khi GitHub Pages triển khai.
+3. Vào **⚙ → Cập nhật ↓** để kiểm tra phiên bản APK. Android cần bạn xác nhận cài đặt. Giao diện web tự cập nhật khi mở lại từ đầu sau khi GitHub Pages triển khai.
 
 Bản 2.0 cài song song với **Tuan Search** cũ vì khác chứng chỉ ký. Lịch sử và khóa cũ không tự chuyển sang. Nếu bản cũ vẫn tự nghe, hãy tắt “Hello Tuấn” trong ứng dụng cũ hoặc thu hồi quyền micro của ứng dụng đó trong Cài đặt Android.
 
@@ -43,7 +45,7 @@ SHA-256 của APK 2.0
 
 ## Dữ liệu
 
-Khóa Gemini chỉ giữ trong bộ nhớ cho phiên mở trang. Lịch sử lưu trên máy. Trên máy dùng chung, xóa lịch sử và quên khóa sau khi dùng. Câu hỏi, ngữ cảnh liên quan và ảnh đã gửi được chuyển đến Google. Tìm hình có thể gửi từ khóa đến Wikimedia Commons. Nhập giọng nói dùng dịch vụ của thiết bị hoặc trình duyệt. Chi phí và hạn mức tùy tài khoản Gemini.
+Khóa Gemini chỉ giữ trong bộ nhớ cho phiên mở trang. Lịch sử chat lưu trên máy. Lưu từ khóa tìm kiếm mặc định tắt. Trên máy dùng chung, xóa lịch sử và quên khóa sau khi dùng. Câu hỏi, ngữ cảnh liên quan và ảnh đã gửi được chuyển đến Google. Tìm hình có thể gửi từ khóa đến Wikimedia Commons. Nhập giọng nói dùng dịch vụ của thiết bị hoặc trình duyệt. Chi phí và hạn mức tùy tài khoản Gemini.
 
 ## Mã nguồn
 
