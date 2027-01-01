@@ -44,7 +44,7 @@ async function basicAnswer(raw,signal){
  const q=raw.trim().normalize('NFC'),t=plain(q);
  const math=calculate(q);if(math)return math;
  if(/^(xin chao|chao|hello|hi|alo|tuan oi|chao ban|chao tuan|xin chao tuan|hey)$/.test(t))return 'Chào bạn! Mình là Tuấn. Bạn muốn hỏi gì hôm nay?';
- if(/^(ban la ai|ten ban la gi|ban ten gi|ban lam duoc gi|giup do|huong dan su dung)$/.test(t))return 'Mình là Tuấn. Bạn có thể hỏi về một chủ đề, tính toán, xem giờ hoặc thời tiết ngay ở đây. Để trò chuyện tự do, viết bài và phân tích tệp, vào **Cài đặt → Gemini trong ứng dụng**.';
+ if(/^(ban la ai|ten ban la gi|ban ten gi|ban lam duoc gi|giup do|huong dan su dung)$/.test(t))return 'Mình là Tuấn. Bạn có thể hỏi về một chủ đề, tính toán, xem giờ hoặc thời tiết ngay ở đây. Bấm + để chụp hoặc gửi ảnh, mình có thể đọc chữ và nhận diện vật thể.';
  if(/^(cam on|thanks|thank you)/.test(t))return 'Không có gì. Bạn cần mình giúp thêm gì không?';
  if(/^(bay gio la may gio|may gio roi|hom nay (la )?(thu may|ngay may|ngay bao nhieu)|may gio|gio hien tai|hom nay la ngay gi)$/.test(t))return new Date().toLocaleString('vi-VN',{weekday:'long',day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'})+' theo giờ trên máy.';
  if(/^(thoi tiet|nhiet do|weather)( |$)/.test(t)){
@@ -52,20 +52,8 @@ async function basicAnswer(raw,signal){
    if(/ngay mai|tuan toi|du bao/.test(t))return 'Mình chỉ tra được thời tiết hiện tại trong chế độ cơ bản. Bạn có thể hỏi “Thời tiết Hà Nội”.';
    return localWeather(place,signal);
  }
- if(window.LanguageModel&&typeof LanguageModel.availability==='function'){
-   let model;
-   try{
-     const options={expectedOutputs:[{type:'text',languages:['vi']}]};
-     if(await LanguageModel.availability(options)==='available'){
-       model=await LanguageModel.create({...options,signal});
-       const answer=await model.prompt(q,{signal});
-       if(answer)return answer;
-     }
-   }catch(e){if(signal.aborted)throw e}
-   finally{model?.destroy()}
- }
- if(/^(hay )?(viet |soan |dich |tom tat |ke chuyen|lam tho|phan tich |lap ke hoach|tao |ve |tu van )/.test(t)||q.length>140||/[@\n]|https?:|\d{7,}/i.test(q))return 'Câu này cần trợ lý AI. Bạn có thể kết nối Gemini trong **⚙ Cài đặt** rồi gửi lại ngay trong chat.';
- if(/\b(hom nay|moi nhat|hien tai|ty gia|gia vang|chung khoan)\b/.test(t))return 'Mình chưa có dữ liệu mới để xác nhận thông tin này. Bạn có thể bật Gemini trong Cài đặt để tra cứu trực tuyến.';
+ if(/^(hay )?(viet |soan |dich |tom tat |ke chuyen|lam tho|phan tich |lap ke hoach|tao |ve |tu van )/.test(t)||q.length>140||/[@\n]|https?:|\d{7,}/i.test(q))return 'Mình chưa xử lý được yêu cầu này. Mình có thể đọc chữ trong ảnh, tính toán hoặc tra cứu một chủ đề cụ thể.';
+ if(/\b(hom nay|moi nhat|hien tai|ty gia|gia vang|chung khoan)\b/.test(t))return 'Mình chưa có dữ liệu mới để xác nhận thông tin này.';
  const subject=q.replace(/^(?:cho (?:tôi|mình) biết (?:về )?|giới thiệu (?:về )?|tìm hiểu (?:về )?|giải thích |khái niệm |thông tin về |what is |who is )/i,'').replace(/\s+(?:là gì|la gi|là ai|la ai|là cái gì|là như thế nào|ở đâu|là ở đâu)[?!. ]*$/i,'').replace(/[?!. ]+$/,'').trim();
  if(!subject||subject.length>85||subject.split(/\s+/).length>12||/[<>:/\\[\]{}]/.test(subject))return 'Bạn cho mình một chủ đề ngắn để tra cứu nhé. Ví dụ **Năng lượng mặt trời là gì?**';
  const params=new URLSearchParams({origin:'*',action:'query',format:'json',formatversion:'2',generator:'search',gsrsearch:subject,gsrlimit:'5',gsrnamespace:'0',prop:'extracts',exintro:'1',explaintext:'1',exlimit:'5',exchars:'900',redirects:'1'});

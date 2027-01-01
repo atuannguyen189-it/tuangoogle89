@@ -12,7 +12,7 @@ const {chromium}=require('playwright'), assert=require('node:assert/strict');
  for(const [width,height] of [[390,420],[360,320],[320,245],[640,228]]){
    await p.setViewportSize({width,height});await p.waitForFunction(h=>document.body.offsetHeight===h,height);
    const box=await send.boundingBox();assert(box.x>=0&&box.x+box.width<=width&&box.y+box.height<=height);
-   assert.equal(await send.innerText(),'Gửi');assert(await send.evaluate(el=>{let r=el.getBoundingClientRect();return el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))}));
+   assert.equal(await send.innerText(),'');assert(await send.evaluate(el=>{let r=el.getBoundingClientRect();return el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))}));
  }
  await p.press('#q','Shift+Enter');assert((await p.inputValue('#q')).includes('\n'));
  for(const method of ['Enter','tap']){
@@ -23,7 +23,7 @@ const {chromium}=require('playwright'), assert=require('node:assert/strict');
  await p.setInputFiles('#lib','docs/icon-192.png');await p.waitForSelector('.att img');
  await p.fill('#q','Một câu hỏi dài '.repeat(30));
  await p.setViewportSize({width:320,height:245});await p.waitForTimeout(200);
- const box=await send.boundingBox();assert(box.y+box.height<=245);await send.tap();await p.waitForSelector('#attachAI');
+ const box=await send.boundingBox();assert(box.y+box.height<=245);assert(await send.isVisible());
  assert.deepEqual(errors,[]);console.log('OK Gửi visible and tappable, Enter, Shift+Enter, attachments and short screens')
  }finally{await b.close()}
 })();

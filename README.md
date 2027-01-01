@@ -8,18 +8,17 @@ Trợ lý tiếng Việt của Tuấn HUST cho Android và trình duyệt.
 
 ## Bắt đầu
 
-- **Gửi** hiển thị câu trả lời ngay trong chat. Chế độ cơ bản hỗ trợ tính toán, ngày giờ, thời tiết theo địa danh và tra cứu Wikipedia tiếng Việt. Nếu máy có sẵn mô hình tiếng Việt tương thích, ứng dụng có thể dùng mô hình đó. Chỉ nút quả địa cầu hoặc liên kết bạn chọn mới mở trang ngoài.
-- **Hỏi AI** trong ứng dụng bằng cách chọn ⚙ → Gemini trong ứng dụng và nhập khóa cá nhân từ [Google AI Studio](https://aistudio.google.com/apikey). Nhập câu hỏi, đính kèm hình ảnh hoặc video rồi nhấn **Gửi**. Nhấn Enter để gửi hoặc Shift + Enter để xuống dòng. Video được phân tích qua một số khung hình.
-- **Hỏi đáp** nhận một câu nói, gửi câu hỏi đến Gemini và đọc câu trả lời nếu thiết bị hỗ trợ. Nút micro chỉ nhập văn bản để bạn sửa trước khi gửi. Không có chế độ nghe liên tục.
-- Khi kết nối Gemini, **AI + Web** tự chọn cách tra cứu. **Tra web** yêu cầu công cụ tìm kiếm. **Giải đáp** trả lời không dùng công cụ tra cứu web của Gemini. Khi không có nguồn trả về, hãy kiểm chứng thông tin quan trọng.
+- **Gửi** hiển thị câu trả lời ngay trong chat. Chế độ cơ bản hỗ trợ tính toán, ngày giờ, thời tiết theo địa danh và tra cứu Wikipedia tiếng Việt. Chỉ nút quả địa cầu hoặc liên kết bạn chọn mới mở trang ngoài.
+- **Phân tích ảnh** ngay trong chat bằng cách chọn **+ → Hình ảnh** rồi bấm biểu tượng máy bay giấy. Không cần nhập mã. Ứng dụng tải bộ đọc chữ và nhận diện vật thể khi cần, tối đa khoảng 30 MB. Video được phân tích qua một số khung hình.
+- **Hỏi đáp** nhận một câu nói, trả lời trong chat và đọc câu trả lời nếu thiết bị hỗ trợ. Nút micro chỉ nhập văn bản để bạn sửa trước khi gửi. Không có chế độ nghe liên tục.
 
 | Biểu tượng | Chức năng |
 | --- | --- |
 | Dấu cộng cạnh ô nhập | Máy ảnh, Hình ảnh, Quay video, Tệp đính kèm |
 | Đồng hồ | Tìm lịch sử cả khi gõ không dấu, mở lại hoặc xóa |
-| Dịch | Dịch tại chỗ với bộ dịch có sẵn trên máy hoặc Gemini |
+| Dịch | Dịch tại chỗ với bộ dịch có sẵn trên máy  |
 | Sóng âm | Hỏi đáp bằng giọng nói ngay trong chat |
-| Bánh răng | Đổi sáng tối, bật tắt lời chào, chọn ngôn ngữ, quản lý Gemini, lịch sử và cập nhật |
+| Bánh răng | Đổi sáng tối, bật tắt lời chào, chọn ngôn ngữ, quản lý lịch sử và cập nhật |
 
 <details><summary>Xem chế độ tối</summary>
 <img src="preview/dark.png" width="320" alt="Giao diện tối trên điện thoại">
@@ -29,7 +28,7 @@ Mỗi lần mở mới, ứng dụng chào bằng giọng nói nếu máy có gi
 
 ## Đính kèm
 
-Nhấn **+** bên trái ô nhập để mở menu. **Hình ảnh** mở bộ chọn ảnh của Android hoặc ứng dụng Bộ sưu tập trên máy đời cũ. **Máy ảnh** và **Quay video** mở camera. **Tệp đính kèm** mở trình quản lý tệp để chọn video có sẵn, PDF, TXT, CSV, MD hoặc JSON. Nhấn × trên từng tệp để gỡ. Có thể chọn tệp trước khi kết nối Gemini. Muốn gửi tệp cho AI, hãy kết nối Gemini rồi nhấn gửi. Tệp đính kèm không được gửi đến Google Tìm kiếm.
+Nhấn **+** bên trái ô nhập để mở menu. **Hình ảnh** mở bộ chọn ảnh của Android hoặc ứng dụng Bộ sưu tập trên máy đời cũ. **Máy ảnh** và **Quay video** mở camera. **Tệp đính kèm** mở trình quản lý tệp để chọn video có sẵn, PDF, TXT, CSV, MD hoặc JSON. Nhấn × trên từng tệp để gỡ. Chế độ trên máy đọc chữ tiếng Việt và tiếng Anh, nhận diện một số vật thể phổ biến và hiển thị nội dung tệp văn bản. Không đảm bảo hiểu mọi câu hỏi về hình ảnh, biểu đồ hoặc PDF. Hãy đối chiếu các con số quan trọng với bản gốc.
 
 Tối đa 5 tệp, 10 MB sau xử lý và 8 phần nội dung, gồm cả khung hình video. Mỗi PDF tối đa 8 MB, mỗi tệp văn bản tối đa 512 KB. Android dùng ứng dụng camera của thiết bị để chụp và quay.
 
@@ -55,10 +54,10 @@ c37ceaf03166703b08dfa29c922c9676e1e885a4e3efe1a287ecee13caa6d25b
 
 ## Dữ liệu
 
-Tra cứu cơ bản gửi chủ đề đến Wikipedia và địa danh đến Open-Meteo. Khóa Gemini chỉ giữ trong bộ nhớ cho phiên mở trang. Lịch sử chat lưu trên máy. Lưu từ khóa tìm kiếm mặc định tắt. Trên máy dùng chung, xóa lịch sử và quên khóa sau khi dùng. Câu hỏi, ngữ cảnh liên quan và ảnh đã gửi được chuyển đến Google. Tìm hình có thể gửi từ khóa đến Wikimedia Commons. Nhập giọng nói dùng dịch vụ của thiết bị hoặc trình duyệt. Chi phí và hạn mức tùy tài khoản Gemini.
+Tra cứu cơ bản gửi chủ đề đến Wikipedia và địa danh đến Open-Meteo. Lịch sử chat lưu trên máy. Lưu từ khóa tìm kiếm mặc định tắt. Trên máy dùng chung, xóa lịch sử và quên khóa sau khi dùng. Khi dùng chế độ trên máy, ứng dụng xử lý ảnh tại chỗ. Nhập giọng nói dùng dịch vụ của thiết bị hoặc trình duyệt.
 
 ## Mã nguồn
 
 - [Web](docs/) chạy trên GitHub Pages từ thư mục `docs` của nhánh `main`.
 - [Ứng dụng và widget](android/) dùng Android SDK 34, Build Tools 36.0.0 và JDK. Chạy `./android/build.ps1` trên Windows với khóa debug cục bộ. Bản dựng mới ghi vào `downloads`. Đổi tên và phiên bản trong tập lệnh, manifest, User-Agent và [android.json](docs/android.json) trước khi phát hành bản mới.
-- [Kiểm thử](tests/) dùng Node.js, Playwright và Chrome. Chạy từ thư mục gốc. Các ca hỏi đáp dùng phản hồi mô phỏng, không cần khóa thật.
+- [Kiểm thử](tests/) dùng Node.js, Playwright và Chrome. Chạy từ thư mục gốc. Kiểm thử nhận dạng giọng nói dùng dữ liệu mô phỏng. Nhận dạng chữ và vật thể chạy trực tiếp trong trình duyệt.
